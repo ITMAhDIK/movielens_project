@@ -1,19 +1,41 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ارائه پروژه داده‌کاوی MovieLens 100K</title><style>
-*{box-sizing:border-box}body{font-family:Tahoma,system-ui,sans-serif;background:#23211d;color:#1c1c1a;margin:0}
-.slide{display:none;min-height:100vh;padding:4vh 6vw;background:#f7f7f4;line-height:1.9}
-.slide.active{display:block}.slide h1{font-size:2.4rem;line-height:1.4}.slide h2{font-size:1.9rem;color:#b23c17;margin:.2em 0 .6em}
-.slide p,.slide li{font-size:1.15rem}.num{direction:ltr;unicode-bidi:embed;font-weight:bold}
-table{border-collapse:collapse;background:#fff;margin:1em 0;width:100%}th,td{border:1px solid #ddd6c9;padding:.45em .7em;text-align:right}
-th{background:#f3ede2}img.fig{max-width:100%;max-height:52vh;display:block;margin:1em auto;background:#fff;border:1px solid #e5e2da;border-radius:12px}
-.card{background:#fff;border:1px solid #e5e2da;border-radius:14px;padding:1em 1.2em;margin:.8em 0}
-.warn{border-right:6px solid #da552f}.good{border-right:6px solid #2e7d32}
-#nav{position:fixed;bottom:14px;left:14px;z-index:9;display:flex;gap:.5rem;align-items:center}
-#nav button{font-size:1.1rem;padding:.5em 1em;border-radius:10px;border:1px solid #999;background:#fff;cursor:pointer}
-#counter{background:#fff;border-radius:10px;padding:.4em .8em;border:1px solid #999}
-.kicker{color:#da552f;font-weight:bold}
-@media print{#nav{display:none}.slide{display:block;min-height:auto;page-break-after:always}}
-@media(max-width:640px){.slide{padding:3vh 5vw}.slide h1{font-size:1.7rem}.slide h2{font-size:1.4rem}.slide p,.slide li{font-size:1rem}table{font-size:.85rem}}
+:root{--bg:#0a0d16;--card:#141a2e;--card2:#1a2138;--line:#2a3352;--ink:#f4f1ea;--mut:#b8bdd0;--amber:#f5c518;--coral:#ff5a3c;--teal:#2dd4bf}
+*{box-sizing:border-box}
+body{font-family:Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+.slide{display:none;min-height:100vh;padding:5vh 7vw 12vh;line-height:1.95;background:
+ radial-gradient(800px 380px at 88% -8%,rgba(245,197,24,.14),transparent 60%),
+ radial-gradient(700px 420px at 2% 0%,rgba(255,90,60,.16),transparent 55%),
+ linear-gradient(180deg,#0d1120,var(--bg))}
+.slide.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.4;margin:.3em 0 .4em;font-weight:900}
+.slide h2{font-size:clamp(1.55rem,3.2vw,2.2rem);margin:.15em 0 .55em;font-weight:900}
+.slide h2::after{content:"";display:block;width:84px;height:5px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+.slide p,.slide li{font-size:clamp(1rem,1.6vw,1.18rem);color:#e8e4da}
+.slide li{margin:.35em 0}
+.slide li::marker{color:var(--coral)}
+.num{direction:ltr;unicode-bidi:embed;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;background:var(--card);margin:1em 0;width:100%;border-radius:14px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:.5em .8em;text-align:right}
+th{background:#1c2440;color:var(--amber)}
+img.fig{max-width:100%;max-height:54vh;display:block;margin:1em auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:1em 1.25em;margin:.9em 0}
+.warn{border-right:6px solid var(--coral)}
+.good{border-right:6px solid var(--teal)}
+.kicker{display:inline-block;color:#111;background:linear-gradient(90deg,var(--amber),#ffd95e);font-weight:900;padding:1px 14px;border-radius:999px;font-size:.92rem}
+.slide:first-of-type,.slide:last-of-type{text-align:center;padding-top:12vh}
+.slide:first-of-type p,.slide:last-of-type p{max-width:820px;margin-inline:auto;color:var(--mut)}
+.slide:first-of-type .card,.slide:last-of-type .card{max-width:820px;margin-inline:auto;text-align:right;color:var(--ink)}
+#nav{position:fixed;bottom:16px;left:16px;z-index:9;display:flex;gap:.5rem;align-items:center;background:rgba(16,21,39,.9);border:1px solid var(--line);border-radius:999px;padding:6px;backdrop-filter:blur(8px)}
+#nav button{font-family:inherit;font-size:1rem;font-weight:800;padding:.55em 1.15em;border-radius:999px;border:0;background:linear-gradient(90deg,var(--coral),#ff7a3c);color:#fff;cursor:pointer}
+#nav button:last-child{background:var(--card2);color:var(--ink)}
+#nav button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+#counter{color:var(--mut);padding:0 .6em;direction:ltr;font-variant-numeric:tabular-nums}
+#progress{position:fixed;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--amber),var(--coral));z-index:10;transition:width .3s ease;width:0}
+@media print{#nav,#progress{display:none}.slide{display:block;min-height:auto;page-break-after:always;background:#fff;color:#111}.slide p,.slide li{color:#222}.num{color:#111}}
+@media(max-width:640px){.slide{padding:4vh 5vw 14vh}table{font-size:.85rem;display:block;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.slide.active{animation:none}#progress{transition:none}}
 </style></head><body>
 <section class="slide"><div class="kicker">پروژه سوم درس داده‌کاوی</div><h1>🎬 تحلیل و پیشنهاد فیلم با MovieLens 100K</h1><p>خوشه‌بندی کاربر و فیلم، طبقه‌بندی محبوبیت آینده، رگرسیون امتیاز، سیستم پیشنهاددهنده (ItemCF و ALS) و ویژگی متنی عنوان فیلم</p><div class="card"><b>پیام اصلی:</b> مدل پیچیده همیشه برنده نیست؛ با ارزیابی زمانیِ بدون نشت داده، baselineهای قوی در چند مسئله هم‌سطح یا بهتر از مدل‌های یادگیرنده‌اند و این خودش نتیجه علمی پروژه است.</div><p><b>گروه:</b> فاطمه افشار و مهدی کریمی</p></section><section class="slide"><div class="kicker">۱. داده</div><h2>مسئله و داده</h2><ul><li><span class="num">100,000</span> امتیاز ۱ تا ۵، <span class="num">943</span> کاربر، <span class="num">1,682</span> فیلم، چگالی ماتریس <span class="num">6.30%</span></li>
 <li>سه جدول: امتیازها (با timestamp)، فیلم‌ها (عنوان، سال، ۱۹ ژانر)، کاربران (سن، جنسیت، شغل)</li>
@@ -72,10 +94,11 @@ th{background:#f3ede2}img.fig{max-width:100%;max-height:52vh;display:block;margi
 <li>بهبود بعدی: متن غنی‌تر (خلاصه داستان)، ارزیابی چندمرز زمانی، مدل رتبه‌بندی مستقیم</li></ul></section><section class="slide"><div class="kicker">۱۴. بازتولید</div><h2>بازتولید و دموی زنده</h2><div class="card" dir="ltr" style="text-align:left;font-family:monospace">python -m venv .venv<br>.venv\Scripts\python -m pip install -r requirements.txt<br>.venv\Scripts\python run_project.py<br>.venv\Scripts\python recommend.py --user-id 42 --protocol warm --k 5<br>.venv\Scripts\python -m unittest discover -s tests -v<br>.venv\Scripts\python verify_outputs.py</div>
 <ul><li>گزارش، دفترچه اجراشده، کد و خروجی‌ها روی گیت‌هاب و پیجز</li>
 <li>۱۳ آزمون واحد + راستی‌آزمایی مستقل خروجی‌ها</li></ul></section><section class="slide"><h1>پرسش و پاسخ</h1><p>از توجه شما ممنونیم.</p><p><b>گروه:</b> فاطمه افشار و مهدی کریمی</p><div class="card">لینک‌ها: گزارش نهایی، صفحه دمو و کد منبع از صفحه اصلی پروژه در دسترس‌اند.</div></section>
+<div id="progress" aria-hidden="true"></div>
 <div id="nav"><button onclick="move(1)">بعدی ◀</button><span id="counter"></span><button onclick="move(-1)">▶ قبلی</button></div>
 <script>
 let i=0;const slides=[...document.querySelectorAll('.slide')];
-function show(){slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;location.hash=i+1;window.scrollTo(0,0)}
+function show(){slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;location.hash=i+1;window.scrollTo(0,0);document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%'}
 function move(d){i=Math.min(slides.length-1,Math.max(0,i+d));show()}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')move(1);if(e.key==='ArrowRight'||e.key==='PageUp')move(-1);if(e.key==='Home'){i=0;show()}});
 let h=parseInt(location.hash.slice(1));if(h>=1&&h<=slides.length)i=h-1;show();
