@@ -1,11 +1,12 @@
 /* MovieLens 100K — shared design system
    گروه: فاطمه افشار و مهدی کریمی
-   Static, offline-safe: no CDN, no webfonts. */
+   Static, offline-safe: Vazirmatn self-hosted (assets/fonts, OFL). */
 
-:root{--bg:#0a0d16;--bg2:#101527;--card:#141a2e;--card2:#1a2138;--line:#2a3352;--ink:#f4f1ea;--mut:#b8bdd0;--amber:#f5c518;--coral:#ff5a3c;--teal:#2dd4bf;--radius:18px}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-Variable.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--font:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#0a0d16;--bg2:#101527;--card:#141a2e;--card2:#1a2138;--line:#2a3352;--ink:#f4f1ea;--mut:#b8bdd0;--amber:#f5c518;--coral:#ff5a3c;--teal:#2dd4bf;--radius:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;overflow-x:hidden}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.9;overflow-x:hidden}
 a{color:inherit}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
 .num{direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
@@ -126,3 +127,43 @@ select{font-family:inherit;font-size:1rem;padding:9px 14px;border-radius:12px;bo
 .demo-preview{background:linear-gradient(160deg,#161d36,var(--card));border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:28px}
 @media(max-width:900px){.about-grid,.methods{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.about-grid,.methods,.team{grid-template-columns:1fr}}
+
+/* ---- Vazirmatn typography + polish pass ---- */
+body{font-size:16.5px;line-height:1.95;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+.hero h1{line-height:1.45;font-weight:850}
+.hero p.lead{line-height:2.05}
+section.block h2{font-size:1.85rem;font-weight:800}
+section.block h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+.card,.stat,.method,.step,.panel,.linkcard,.member,.demo-preview{box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04)}
+.card:hover,.method:hover,.linkcard:hover,.rec:hover{box-shadow:0 16px 38px rgba(0,0,0,.38),0 0 0 1px rgba(245,197,24,.18)}
+.stat b{font-weight:850;letter-spacing:.01em}
+.card .big{font-weight:850}
+.btn{box-shadow:0 8px 22px rgba(0,0,0,.30)}
+.btn.primary:hover,.btn.gold:hover{filter:brightness(1.07)}
+nav.mainnav a{font-weight:600}
+.topbar{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+table{font-size:.96rem}
+th{font-weight:800;letter-spacing:.01em}
+td{padding-top:.65em;padding-bottom:.65em}
+.rec h3{font-weight:750}
+.toggle button{font-weight:750}
+::selection{background:rgba(245,197,24,.85);color:#111}
+@media(max-width:560px){body{font-size:16px}.hero h1{font-size:2rem}section.block{padding-top:42px}.panel,.demo-preview{padding:18px}}
+
+/* ---- image lightbox ---- */
+img.zoomable{cursor:zoom-in;transition:transform .25s,filter .25s}
+img.zoomable:hover{filter:brightness(1.05)}
+figure:has(img.zoomable){position:relative}
+figure:has(img.zoomable)::after{content:"🔍 بزرگ‌نمایی";position:absolute;top:10px;inset-inline-end:10px;background:rgba(10,13,22,.78);color:#fff;font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+figure:has(img.zoomable):hover::after,figure:has(img.zoomable):focus-within::after{opacity:1}
+body.lightbox-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,7,12,.92);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .22s}
+.lightbox[hidden]{display:none}
+.lightbox.show{opacity:1}
+.lightbox-fig{margin:0;width:fit-content;background:transparent;border:0;max-width:min(1200px,96vw);text-align:center}
+.lightbox-fig img{max-width:min(1200px,94vw);max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:zoom-out}
+.lightbox-fig figcaption{background:transparent;color:#e8e4da;padding:14px 8px 0;font-size:1rem}
+.lightbox-close{position:absolute;top:18px;inset-inline-end:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer;font-family:inherit;transition:transform .18s,border-color .18s}
+.lightbox-close:hover{transform:scale(1.08);border-color:var(--amber)}
+@media(max-width:560px){.lightbox{padding:12px}.lightbox-fig img{max-height:78vh}}

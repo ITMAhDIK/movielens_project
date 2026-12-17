@@ -1,9 +1,10 @@
 <!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ارائه پروژه داده‌کاوی MovieLens 100K</title><link rel="stylesheet" href="../assets/site.css">
+<title>ارائه پروژه داده‌کاوی MovieLens 100K</title><link rel="preload" href="../assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
 <style>
 :root{--bg:#0a0d16;--card:#141a2e;--card2:#1a2138;--line:#2a3352;--ink:#f4f1ea;--mut:#b8bdd0;--amber:#f5c518;--coral:#ff5a3c;--teal:#2dd4bf}
 *{box-sizing:border-box}
-body{font-family:Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+body{font-family:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
 .slide{display:none;min-height:100vh;padding:5vh 7vw 12vh;line-height:1.95;background:
  radial-gradient(800px 380px at 88% -8%,rgba(245,197,24,.14),transparent 60%),
  radial-gradient(700px 420px at 2% 0%,rgba(255,90,60,.16),transparent 55%),
@@ -103,4 +104,5 @@ function show(){slides.forEach((s,j)=>s.classList.toggle('active',j===i));docume
 function move(d){i=Math.min(slides.length-1,Math.max(0,i+d));show()}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')move(1);if(e.key==='ArrowRight'||e.key==='PageUp')move(-1);if(e.key==='Home'){i=0;show()}});
 let h=parseInt(location.hash.slice(1));if(h>=1&&h<=slides.length)i=h-1;show();
-</script></body></html>
+</script><script src="../assets/site.js" defer></script>
+</body></html>
