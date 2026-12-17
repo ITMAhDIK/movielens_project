@@ -4,6 +4,13 @@
 
 پیاده‌سازی تمام خواسته‌های صورت پروژه روی **MovieLens 100K**: آماده‌سازی داده، خوشه‌بندی کاربر و فیلم، طبقه‌بندی محبوبیت آینده فیلم، رگرسیون امتیاز، ItemCF، تجزیه ماتریس ALS، رتبه‌بندی، تحلیل خطا و متن عنوان فیلم.
 
+## ارائه به استاد
+
+- اسلایدهای دفاع (فارسی، راست‌به‌چپ، قابل چاپ): [presentation/slides.html](presentation/slides.html) — روی پیجز: https://itmahdik.github.io/movielens_project/presentation/slides.html
+- دموی تعاملی (پنج پیشنهاد هر پروتکل + جدول جامع مدل‌ها): [presentation/demo.html](presentation/demo.html)
+- یادداشت ارائه‌دهنده و پرسش‌های احتمالی: [presentation/SPEAKER_NOTES.md](presentation/SPEAKER_NOTES.md)
+- چک‌لیست روز ارائه و برنامه پشتیبان آفلاین: [presentation/CHECKLIST.md](presentation/CHECKLIST.md)
+
 ## شروع سریع
 
 Python 3.11 یا جدیدتر. در پوشه پروژه، روی Windows:
