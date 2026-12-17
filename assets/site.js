@@ -1,4 +1,4 @@
-/* MovieLens 100K — image lightbox (shared, offline-safe)
+/* MovieLens 100K — navigation helpers + image lightbox (shared, offline-safe)
    گروه: فاطمه افشار و مهدی کریمی */
 (function () {
   'use strict';
@@ -61,7 +61,42 @@
     return cap ? cap.textContent.trim() : (image.getAttribute('alt') || '');
   }
 
+
+  /* ---- navigation: back button (history, fallback home) + back-to-top ---- */
+  function initNav() {
+    document.querySelectorAll('[data-back]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var home = el.getAttribute('data-home') || '../index.html';
+        if (window.history.length > 1 && document.referrer &&
+            new URL(document.referrer).origin === window.location.origin) {
+          window.history.back();
+        } else if (window.history.length > 1 && window.location.protocol === 'file:') {
+          window.history.back();
+        } else {
+          window.location.href = home;
+        }
+      });
+    });
+    if (document.body.hasAttribute('data-backtotop')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'backtop';
+      btn.setAttribute('aria-label', 'بازگشت به بالای صفحه');
+      btn.textContent = '↑';
+      document.body.appendChild(btn);
+      var onScroll = function () {
+        btn.classList.toggle('show', window.scrollY > 600);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
   function init() {
+    initNav();
     document.querySelectorAll('figure img, .figs img, .slide img').forEach(function (image) {
       image.classList.add('zoomable');
       image.setAttribute('tabindex', '0');

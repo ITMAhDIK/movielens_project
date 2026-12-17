@@ -39,6 +39,8 @@ img.fig{max-width:100%;max-height:54vh;display:block;margin:1em auto;background:
 @media(max-width:640px){.slide{padding:4vh 5vw 14vh}table{font-size:.85rem;display:block;overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){.slide.active{animation:none}#progress{transition:none}}
 </style></head><body>
+<nav class="pagenav" aria-label="ناوبری ارائه"><a class="home" href="../index.html">🏠 صفحه اصلی</a><button type="button" data-back data-home="../index.html">→ بازگشت</button><a href="demo.html">🧪 دمو</a></nav>
+
 <section class="slide"><div class="kicker">پروژه سوم درس داده‌کاوی</div><h1>🎬 تحلیل و پیشنهاد فیلم با MovieLens 100K</h1><p>خوشه‌بندی کاربر و فیلم، طبقه‌بندی محبوبیت آینده، رگرسیون امتیاز، سیستم پیشنهاددهنده (ItemCF و ALS) و ویژگی متنی عنوان فیلم</p><div class="card"><b>پیام اصلی:</b> مدل پیچیده همیشه برنده نیست؛ با ارزیابی زمانیِ بدون نشت داده، baselineهای قوی در چند مسئله هم‌سطح یا بهتر از مدل‌های یادگیرنده‌اند و این خودش نتیجه علمی پروژه است.</div><p><b>گروه:</b> فاطمه افشار و مهدی کریمی</p></section><section class="slide"><div class="kicker">۱. داده</div><h2>مسئله و داده</h2><ul><li><span class="num">100,000</span> امتیاز ۱ تا ۵، <span class="num">943</span> کاربر، <span class="num">1,682</span> فیلم، چگالی ماتریس <span class="num">6.30%</span></li>
 <li>سه جدول: امتیازها (با timestamp)، فیلم‌ها (عنوان، سال، ۱۹ ژانر)، کاربران (سن، جنسیت، شغل)</li>
 <li>داده واقعی GroupLens، بدون داده مصنوعی؛ جفت تکراری صفر، فقط ۱ تاریخ انتشار خالی</li>
@@ -100,7 +102,7 @@ img.fig{max-width:100%;max-height:54vh;display:block;margin:1em auto;background:
 <div id="nav"><button onclick="move(1)">بعدی ◀</button><span id="counter"></span><button onclick="move(-1)">▶ قبلی</button></div>
 <script>
 let i=0;const slides=[...document.querySelectorAll('.slide')];
-function show(){slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;location.hash=i+1;window.scrollTo(0,0);document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%'}
+function show(){slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));window.scrollTo(0,0);document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%'}
 function move(d){i=Math.min(slides.length-1,Math.max(0,i+d));show()}
 document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown')move(1);if(e.key==='ArrowRight'||e.key==='PageUp')move(-1);if(e.key==='Home'){i=0;show()}});
 let h=parseInt(location.hash.slice(1));if(h>=1&&h<=slides.length)i=h-1;show();

@@ -167,3 +167,18 @@ body.lightbox-open{overflow:hidden}
 .lightbox-close{position:absolute;top:18px;inset-inline-end:18px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;cursor:pointer;font-family:inherit;transition:transform .18s,border-color .18s}
 .lightbox-close:hover{transform:scale(1.08);border-color:var(--amber)}
 @media(max-width:560px){.lightbox{padding:12px}.lightbox-fig img{max-height:78vh}}
+
+/* ---- navigation: home / back / breadcrumb / back-to-top ---- */
+nav.mainnav a{min-height:40px;display:inline-flex;align-items:center}
+.pagenav{position:fixed;top:12px;inset-inline-start:12px;z-index:120;display:flex;gap:8px;flex-wrap:wrap}
+.pagenav a,.pagenav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(16,21,39,.92);backdrop-filter:blur(8px);color:var(--ink);font-family:inherit;font-size:.98rem;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:border-color .18s,transform .18s}
+.pagenav a:hover,.pagenav button:hover{border-color:var(--amber);transform:translateY(-1px)}
+.pagenav .home{background:linear-gradient(90deg,var(--amber),#ffd95e);color:#111;border-color:transparent}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:.95rem;padding:16px 0 0}
+.breadcrumb a{color:var(--amber);text-decoration:none;font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+.breadcrumb .sep{opacity:.6}
+.breadcrumb .here{color:var(--ink);font-weight:800}
+.backtop{position:fixed;bottom:20px;inset-inline-end:20px;z-index:110;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,var(--amber),var(--coral));color:#111;font-size:1.35rem;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.backtop.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:560px){.pagenav{top:8px;inset-inline-start:8px}.pagenav a,.pagenav button{padding:6px 14px;font-size:.92rem}.backtop{bottom:16px;inset-inline-end:16px}}
+@media print{.pagenav,.backtop{display:none!important}}
