@@ -6,89 +6,16 @@
 <title>پروژه داده‌کاوی MovieLens 100K — فاطمه افشار و مهدی کریمی</title>
 <meta name="description" content="پروژه سوم داده‌کاوی روی MovieLens 100K: خوشه‌بندی، طبقه‌بندی، رگرسیون، ItemCF، تجزیه ماتریس ALS و رتبه‌بندی با دو پروتکل ارزیابی global و warm. گروه: فاطمه افشار و مهدی کریمی.">
 <meta name="theme-color" content="#0a0d16">
-<style>
-:root{--bg:#0a0d16;--bg2:#101527;--card:#141a2e;--card2:#1a2138;--line:#2a3352;--ink:#f4f1ea;--mut:#b8bdd0;--amber:#f5c518;--coral:#ff5a3c;--teal:#2dd4bf;--radius:18px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;overflow-x:hidden}
-a{color:inherit}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
-.num{direction:ltr;unicode-bidi:embed;font-variant-numeric:tabular-nums}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.topbar{position:sticky;top:0;z-index:50;background:rgba(10,13,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{font-weight:900;font-size:1.05rem;text-decoration:none}
-.brand .dot{color:var(--coral)}
-nav.mainnav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
-nav.mainnav a{text-decoration:none;color:var(--mut);padding:6px 12px;border-radius:999px;font-size:.95rem;transition:background .2s,color .2s}
-nav.mainnav a:hover{background:var(--card2);color:var(--ink)}
-.hero{position:relative;padding:84px 0 64px;background:
- radial-gradient(900px 420px at 85% -10%,rgba(245,197,24,.20),transparent 60%),
- radial-gradient(800px 500px at 5% 0%,rgba(255,90,60,.22),transparent 55%),
- radial-gradient(700px 500px at 50% 115%,rgba(45,212,191,.14),transparent 60%),
- linear-gradient(180deg,#0d1120,var(--bg))}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;opacity:.25;pointer-events:none}
-.hero .wrap{position:relative}
-.kicker{display:inline-block;color:#111;background:linear-gradient(90deg,var(--amber),#ffd95e);font-weight:900;padding:2px 14px;border-radius:999px;font-size:.9rem}
-.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem);line-height:1.35;margin:18px 0 10px;font-weight:900}
-.hero h1 .grad{background:linear-gradient(90deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{color:var(--mut);font-size:1.15rem;max-width:760px;margin:0 0 22px}
-.group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 28px}
-.group .label{color:var(--mut)}
-.person{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 8px;display:inline-flex;align-items:center;gap:10px;font-weight:700}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#111;background:linear-gradient(135deg,var(--amber),var(--coral))}
-.person:nth-child(3) .avatar{background:linear-gradient(135deg,var(--teal),#38bdf8)}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);transition:transform .18s,border-color .18s,background .18s}
-.btn:hover{transform:translateY(-2px);border-color:var(--amber)}
-.btn.primary{background:linear-gradient(90deg,var(--coral),#ff7a3c);border-color:transparent;color:#fff}
-.btn.gold{background:linear-gradient(90deg,var(--amber),#ffd95e);border-color:transparent;color:#111}
-section.block{padding:56px 0 8px}
-section.block h2{font-size:1.7rem;margin:0 0 6px}
-section.block .sub{color:var(--mut);margin:0 0 24px;max-width:820px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
-.stat b{display:block;font-size:1.9rem;color:var(--amber);direction:ltr}
-.stat span{color:var(--mut);font-size:.95rem}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-3px);border-color:#3d4a7a}
-.card .tag{font-size:.82rem;color:var(--teal);font-weight:800}
-.card h3{margin:6px 0 4px;font-size:1.12rem}
-.card .big{font-size:2rem;font-weight:900;direction:ltr;text-align:right;color:var(--ink)}
-.card .big small{font-size:.95rem;color:var(--mut);font-weight:400}
-.card p{color:var(--mut);margin:6px 0 0;font-size:.96rem}
-.card .ci{color:var(--mut);font-size:.88rem;direction:ltr;text-align:right}
-.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
-.step .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:900;color:#111;background:linear-gradient(135deg,var(--amber),var(--coral));margin-bottom:10px}
-.step h3{margin:0 0 4px;font-size:1.02rem}
-.step p{color:var(--mut);font-size:.92rem;margin:0}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-figure{margin:0;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-figure img{width:100%;display:block}
-figcaption{background:var(--card);color:var(--mut);padding:10px 16px;font-size:.92rem}
-.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.linkcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .18s,border-color .18s}
-.linkcard:hover{transform:translateY(-3px);border-color:var(--amber)}
-.linkcard .ico{font-size:1.7rem}
-.linkcard h3{margin:8px 0 4px}
-.linkcard p{color:var(--mut);margin:0;font-size:.95rem}
-.honest{background:linear-gradient(160deg,#1d1830,var(--card));border:1px solid #4a3a6b;border-radius:var(--radius);padding:24px}
-.honest h3{margin-top:0}
-.honest li{color:var(--mut)}
-.honest b{color:var(--ink)}
-footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:.92rem}
-footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.cards,.links{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}.figs{grid-template-columns:1fr}}
-@media(max-width:560px){.cards,.links,.pipeline{grid-template-columns:1fr}.hero{padding:52px 0 44px}nav.mainnav{margin-inline-start:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="./">🎬 MovieLens<span class="dot">.</span>100K</a>
 <nav class="mainnav" aria-label="ناوبری اصلی">
+<a href="#about">درباره</a>
+<a href="#methods">روش‌ها</a>
+<a href="#demo-preview">دمو</a>
+<a href="#team">گروه</a>
 <a href="presentation/slides.html">اسلایدها</a>
 <a href="presentation/demo.html">دموی تعاملی</a>
 <a href="outputs/report_fa.html">گزارش</a>
@@ -113,6 +40,18 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 </div></div>
 
 <main class="wrap">
+
+<section class="block" id="about">
+<h2>درباره پروژه</h2>
+<p class="sub">مسئله، داده و پرسش اصلی پژوهش</p>
+<div class="about-grid">
+<article class="card"><span class="tag">مسئله</span><h3>از تاریخچه امتیازها، آینده را پیش‌بینی کن</h3>
+<p>پلتفرم‌های فیلم باید از میان هزاران عنوان، چند فیلم درست را به هر کاربر پیشنهاد دهند. این پروژه چهار خانواده مسئله داده‌کاوی را روی یک داده واقعی کنار هم می‌نشاند: خوشه‌بندی برای کشف ساختار پنهان، طبقه‌بندی محبوبیت آینده فیلم، رگرسیون امتیاز و سیستم پیشنهاددهنده — و می‌پرسد خوشه و متن عنوان واقعاً چقدر به مدل‌ها کمک می‌کنند.</p></article>
+<article class="card"><span class="tag">داده</span><h3>MovieLens 100K</h3>
+<p><span class="num">100,000</span> امتیاز از <span class="num">943</span> کاربر به <span class="num">1,682</span> فیلم، با سن، جنسیت و شغل کاربران و ۱۹ ژانر فیلم‌ها. چگالی ماتریس فقط <span class="num">6.30%</span> است؛ یعنی مسئله ذاتاً تنک و شروع سرد در آن جدی است. متن موجود فقط عنوان فیلم است.</p></article>
+</div>
+</section>
+
 <section class="block" aria-label="داده در یک نگاه">
 <div class="stats">
 <div class="stat"><b>100,000</b><span>امتیاز ۱ تا ۵</span></div>
@@ -147,6 +86,20 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 </div>
 </section>
 
+
+<section class="block" id="methods">
+<h2>روش‌ها</h2>
+<p class="sub">هر خانواده مسئله با حداقل دو مدل و baseline قوی مقایسه شده است.</p>
+<div class="methods">
+<article class="method"><div class="ico">🧩</div><h3>خوشه‌بندی</h3><p>کاربر، فیلم و فیلم+عنوان با قید حداقل اندازه خوشه و سنجش پایداری؛ شناسه خوشه وارد مدل‌های بعدی می‌شود.</p><div class="meta">k = 3 در هر سه مسیر</div></article>
+<article class="method"><div class="ico">🏷️</div><h3>طبقه‌بندی محبوبیت</h3><p>LogisticRegression و RandomForest روی پنج سطح ویژگی؛ Accuracy، Precision، Recall، F1 و ماتریس درهم‌ریختگی.</p><div class="meta">F1-macro = <span class="num">0.7974</span></div></article>
+<article class="method"><div class="ico">📈</div><h3>رگرسیون امتیاز</h3><p>Ridge و HistGradientBoosting؛ اثر افزودن کاربر، خوشه و متن به ویژگی فیلم جدا جدا اندازه‌گیری شده.</p><div class="meta">RMSE = <span class="num">1.0419</span></div></article>
+<article class="method"><div class="ico">🎯</div><h3>ItemCF</h3><p>فیلترینگ اشتراکی مبتنی بر آیتم با همسایه‌های k=20/40/80 و نسخه محدودشده به خوشه فیلم.</p><div class="meta">خطای امتیاز + رتبه‌بندی</div></article>
+<article class="method"><div class="ico">🧮</div><h3>تجزیه ماتریس ALS</h3><p>عامل‌های پنهان رتبه ۱۶ و ۳۲ با تنظیم‌های مختلف؛ بهترین خطای امتیاز در پروتکل warm.</p><div class="meta">RMSE warm = <span class="num">1.0223</span></div></article>
+<article class="method"><div class="ico">✍️</div><h3>ویژگی متنی</h3><p>عنوان فیلم با TF-IDF (۵۴۸ واژه) و SVD به ۱۶ مؤلفه؛ خوشه متنی و مقایسه با/بدون متن در هر دو مسئله نظارت‌شده.</p><div class="meta">نمره اضافه متن</div></article>
+</div>
+</section>
+
 <section class="block">
 <h2>از داده تا نتیجه، تصویری</h2>
 <p class="sub">شکل‌های واقعی خروجی پروژه‌اند.</p>
@@ -155,6 +108,22 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 <figure><img src="outputs/figures/clustering.png" alt="نتیجه خوشه‌بندی کاربران و فیلم‌ها" loading="lazy"><figcaption>خوشه‌بندی کاربران و فیلم‌ها و انتخاب تعداد خوشه</figcaption></figure>
 <figure><img src="outputs/figures/recommendation_comparison.png" alt="مقایسه روش‌های پیشنهاددهنده" loading="lazy"><figcaption>مقایسه پیشنهاددهنده‌ها: خطای امتیاز در برابر کیفیت رتبه‌بندی</figcaption></figure>
 <figure><img src="outputs/figures/confusion_matrix.png" alt="ماتریس درهم‌ریختگی طبقه‌بندی محبوبیت" loading="lazy"><figcaption>ماتریس درهم‌ریختگی مدل منتخب طبقه‌بندی محبوبیت فیلم</figcaption></figure>
+</div>
+</section>
+
+
+<section class="block" id="demo-preview">
+<h2>پیش‌نمایش دمو</h2>
+<p class="sub">پنج پیشنهاد واقعی کاربر نمونه 294 در پروتکل global؛ نسخه کامل با پروتکل warm و جدول ۶۳ مدل در صفحه دموست.</p>
+<div class="demo-preview">
+<div class="recs">
+<article class="rec"><span class="rank">رتبه 1</span><h3>Raiders of the Lost Ark</h3><div class="year">1981</div><div class="genres"><span class="chip">Action</span><span class="chip">Adventure</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.263</b></div></article>
+<article class="rec"><span class="rank">رتبه 2</span><h3>Pulp Fiction</h3><div class="year">1994</div><div class="genres"><span class="chip">Crime</span><span class="chip">Drama</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.073</b></div></article>
+<article class="rec"><span class="rank">رتبه 3</span><h3>Silence of the Lambs, The</h3><div class="year">1991</div><div class="genres"><span class="chip">Drama</span><span class="chip">Thriller</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.297</b></div></article>
+<article class="rec"><span class="rank">رتبه 4</span><h3>Empire Strikes Back, The</h3><div class="year">1980</div><div class="genres"><span class="chip">Action</span><span class="chip">Sci-Fi</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.218</b></div></article>
+<article class="rec"><span class="rank">رتبه 5</span><h3>Back to the Future</h3><div class="year">1985</div><div class="genres"><span class="chip">Comedy</span><span class="chip">Sci-Fi</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>3.871</b></div></article>
+</div>
+<div class="cta" style="margin-top:22px"><a class="btn gold" href="presentation/demo.html">🧪 باز کردن دموی کامل</a></div>
 </div>
 </section>
 
@@ -168,6 +137,16 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 <a class="linkcard" href="outputs/report_fa.pdf"><div class="ico">🖨️</div><h3>گزارش PDF</h3><p>نسخه چاپی و تحویلی گزارش.</p></a>
 <a class="linkcard" href="outputs/project.ipynb"><div class="ico">📓</div><h3>دفترچه قابل اجرا</h3><p>گام‌های واقعی تحلیل و آموزش با خروجی اجراشده (Jupyter).</p></a>
 <a class="linkcard" href="https://github.com/ITMAhDIK/movielens_project/blob/main/presentation/SPEAKER_NOTES.md"><div class="ico">🗒️</div><h3>یادداشت ارائه‌دهنده</h3><p>متن هر اسلاید و پرسش‌های احتمالی استاد با جواب مستند.</p></a>
+</div>
+</section>
+
+
+<section class="block" id="team">
+<h2>گروه پروژه</h2>
+<p class="sub">پروژه سوم درس داده‌کاوی</p>
+<div class="team">
+<article class="member"><div class="avatar" aria-hidden="true">ف</div><h3>فاطمه افشار</h3><p>عضو گروه پروژه</p></article>
+<article class="member"><div class="avatar" aria-hidden="true" style="background:linear-gradient(135deg,var(--teal),#38bdf8)">م</div><h3>مهدی کریمی</h3><p>عضو گروه پروژه</p></article>
 </div>
 </section>
 
