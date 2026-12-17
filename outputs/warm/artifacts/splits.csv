@@ -1,0 +1,4 @@
+split,ratings,users
+train,69816,943
+validation,15007,943
+test,15177,943

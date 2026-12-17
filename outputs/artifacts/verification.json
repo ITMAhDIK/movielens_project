@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "notebook_all_cells_executed": true,
+  "checks": [
+    "100000 unique pairs in each protocol",
+    "strict global and within-user timestamp boundaries",
+    "history/train-only feature counts and nondegenerate selected clusters",
+    "all supervised metrics recomputed and identical tuning parameters across ablations",
+    "reloaded supervised models reproduce test predictions",
+    "all recommender RMSE and per-user ranking averages recomputed",
+    "saved snapshot reproduces ranking with correct availability and coverage",
+    "cluster restrictions preserve full eligible-relevance denominator",
+    "five unseen allowed recommendations reproduced by CLI API",
+    "warm evaluation contains no users without training history",
+    "valid executable notebook and standalone Persian report"
+  ]
+}

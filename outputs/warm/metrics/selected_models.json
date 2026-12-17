@@ -1,0 +1,70 @@
+{
+  "protocol": "warm",
+  "rating_best": "ALS_rank16_reg10",
+  "ranking_best": "MostPopular",
+  "chosen_cf": "ItemCF_k80",
+  "best_als": "ALS_rank16_reg10",
+  "sample_user": 177,
+  "fitted_ratings": 69816,
+  "sample_user_train_ratings": 80,
+  "sample_user_train_mean": 3.75,
+  "cold_test_user_fraction": 0.0,
+  "cold_test_item_fraction": 0.0067865849640903995,
+  "selection_source": "validation only",
+  "parameters": {
+    "GlobalMean": {},
+    "ItemMean": {},
+    "MostPopular": {},
+    "Bias": {},
+    "ItemCF_k20": {
+      "neighbors": 20,
+      "overlap_shrinkage": 20
+    },
+    "ItemCF_k40": {
+      "neighbors": 40,
+      "overlap_shrinkage": 20
+    },
+    "ItemCF_k80": {
+      "neighbors": 80,
+      "overlap_shrinkage": 20
+    },
+    "ALS_rank16_reg2": {
+      "rank": 16,
+      "regularization": 2,
+      "iterations": 15
+    },
+    "ALS_rank16_reg10": {
+      "rank": 16,
+      "regularization": 10,
+      "iterations": 15
+    },
+    "ALS_rank16_reg30": {
+      "rank": 16,
+      "regularization": 30,
+      "iterations": 15
+    },
+    "ALS_rank32_reg2": {
+      "rank": 32,
+      "regularization": 2,
+      "iterations": 15
+    },
+    "ALS_rank32_reg10": {
+      "rank": 32,
+      "regularization": 10,
+      "iterations": 15
+    },
+    "ALS_rank32_reg30": {
+      "rank": 32,
+      "regularization": 30,
+      "iterations": 15
+    },
+    "WithinItemCluster": {
+      "score_model": "ItemCF_k80",
+      "preferred_clusters": 2
+    },
+    "WithinTextCluster": {
+      "score_model": "ItemCF_k80",
+      "preferred_clusters": 2
+    }
+  }
+}

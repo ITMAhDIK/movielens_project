@@ -1,0 +1,77 @@
+{
+  "classification": "LogisticRegression/item_only",
+  "regression": "HistGradientBoosting/with_text",
+  "protocol": "global",
+  "rating_best": "ItemMean",
+  "ranking_best": "MostPopular",
+  "chosen_cf": "ItemCF_k20",
+  "best_als": "ALS_rank16_reg10",
+  "sample_user": 294,
+  "fitted_ratings": 70001,
+  "sample_user_train_ratings": 89,
+  "sample_user_train_mean": 3.6741573033707864,
+  "cold_test_user_fraction": 0.8995333333333333,
+  "cold_test_item_fraction": 0.0222,
+  "selection_source": "validation only",
+  "parameters": {
+    "GlobalMean": {},
+    "ItemMean": {},
+    "MostPopular": {},
+    "Bias": {},
+    "ItemCF_k20": {
+      "neighbors": 20,
+      "overlap_shrinkage": 20
+    },
+    "ItemCF_k40": {
+      "neighbors": 40,
+      "overlap_shrinkage": 20
+    },
+    "ItemCF_k80": {
+      "neighbors": 80,
+      "overlap_shrinkage": 20
+    },
+    "ALS_rank16_reg2": {
+      "rank": 16,
+      "regularization": 2,
+      "iterations": 15
+    },
+    "ALS_rank16_reg10": {
+      "rank": 16,
+      "regularization": 10,
+      "iterations": 15
+    },
+    "ALS_rank16_reg30": {
+      "rank": 16,
+      "regularization": 30,
+      "iterations": 15
+    },
+    "ALS_rank32_reg2": {
+      "rank": 32,
+      "regularization": 2,
+      "iterations": 15
+    },
+    "ALS_rank32_reg10": {
+      "rank": 32,
+      "regularization": 10,
+      "iterations": 15
+    },
+    "ALS_rank32_reg30": {
+      "rank": 32,
+      "regularization": 30,
+      "iterations": 15
+    },
+    "WithinItemCluster": {
+      "score_model": "ItemCF_k20",
+      "preferred_clusters": 2
+    },
+    "WithinTextCluster": {
+      "score_model": "ItemCF_k20",
+      "preferred_clusters": 2
+    }
+  },
+  "seed": 42,
+  "warm_rating_best": "ALS_rank16_reg10",
+  "warm_ranking_best": "MostPopular",
+  "review_version": 2,
+  "holdout_status": "exploratory; original test reviewed before revision"
+}

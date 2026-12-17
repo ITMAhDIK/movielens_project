@@ -1,0 +1,18 @@
+{
+  "source_url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+  "ratings": 100000,
+  "users": 943,
+  "items": 1682,
+  "rating_min": 1,
+  "rating_max": 5,
+  "density": 0.06304669364224531,
+  "duplicate_pairs": 0,
+  "missing_release_dates": 1,
+  "missing_titles": 0,
+  "raw_sha256": {
+    "u.data": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490",
+    "u.item": "553841ebc7de3a0fd0d6b62a204ea30c1e651aacfb2814c7a6584ac52f2c5701",
+    "u.user": "f120e114da2e8cf314fd28f99417c94ae9ddf1cb6db8ce0e4b5995d40e90e62c",
+    "README": "4883b8cf340ed0059971b33f56ad3adc88a40792108ebca3d24aafc4c82e8b52"
+  }
+}

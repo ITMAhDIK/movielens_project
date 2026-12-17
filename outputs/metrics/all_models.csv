@@ -1,0 +1,64 @@
+protocol,task,model,features,metric_1,value_1,metric_2,value_2
+global,clustering,users,k=3,silhouette,0.1333180579509738,min_cluster_size,103.0
+global,clustering,users,k=5,silhouette,0.11039800859930518,min_cluster_size,50.0
+global,clustering,users,k=8,silhouette,0.09861233056419734,min_cluster_size,38.0
+global,clustering,items,k=3,silhouette,0.2106775937673452,min_cluster_size,163.0
+global,clustering,items,k=5,silhouette,0.17505998086922375,min_cluster_size,156.0
+global,clustering,items,k=8,silhouette,0.1668080745062934,min_cluster_size,100.0
+global,clustering,items_with_title,k=3,silhouette,0.15413883296429512,min_cluster_size,163.0
+global,clustering,items_with_title,k=5,silhouette,0.16676642135304978,min_cluster_size,26.0
+global,clustering,items_with_title,k=8,silhouette,0.1303958528102763,min_cluster_size,26.0
+global,classification,LogisticRegression,metadata_only,f1_macro,0.6410687340027226,accuracy,0.6641318124207858
+global,classification,LogisticRegression,item_only,f1_macro,0.797384185271264,accuracy,0.7984790874524715
+global,classification,LogisticRegression,with_audience,f1_macro,0.8041211519364448,accuracy,0.8048162230671736
+global,classification,LogisticRegression,with_clusters,f1_macro,0.7975999367555262,accuracy,0.7984790874524715
+global,classification,LogisticRegression,with_text,f1_macro,0.7898903333575422,accuracy,0.7908745247148289
+global,classification,RandomForest,metadata_only,f1_macro,0.6805076256973623,accuracy,0.6869455006337135
+global,classification,RandomForest,item_only,f1_macro,0.7893095451183612,accuracy,0.7908745247148289
+global,classification,RandomForest,with_audience,f1_macro,0.7765404266406861,accuracy,0.7782002534854245
+global,classification,RandomForest,with_clusters,f1_macro,0.7884240113724477,accuracy,0.7896070975918885
+global,classification,RandomForest,with_text,f1_macro,0.7897383054701796,accuracy,0.7908745247148289
+global,classification,Majority,item_only,f1_macro,0.32274678111587984,accuracy,0.47655259822560203
+global,classification,HistoricalThreshold,item_only,f1_macro,0.8114480796586059,accuracy,0.8136882129277566
+global,regression,Ridge,metadata_only,rmse,1.0992087292345334,mae,0.9162341230486774
+global,regression,Ridge,item_only,rmse,1.051450104987061,mae,0.858401817384494
+global,regression,Ridge,with_users,rmse,1.0521950208753195,mae,0.85506578361786
+global,regression,Ridge,with_clusters,rmse,1.051754167404077,mae,0.8547504084840104
+global,regression,Ridge,with_text,rmse,1.0514581762882114,mae,0.8543499200684475
+global,regression,HistGradientBoosting,metadata_only,rmse,1.0766022565783655,mae,0.8873677045516097
+global,regression,HistGradientBoosting,item_only,rmse,1.0533503747806072,mae,0.8562397025146028
+global,regression,HistGradientBoosting,with_users,rmse,1.050363911034005,mae,0.8501639770168653
+global,regression,HistGradientBoosting,with_clusters,rmse,1.0497067395786952,mae,0.8491657562821979
+global,regression,HistGradientBoosting,with_text,rmse,1.0418947798018396,mae,0.8432820333550947
+global,regression,Mean,item_only,rmse,1.13706117735664,mae,0.969146413987366
+global,regression,HistoricalMean,item_only,rmse,1.0409886898410914,mae,0.8430245444400214
+global,recommender,GlobalMean,training ratings,rmse,1.1291749293985125,recall_at_5,0.008755208867537377
+global,recommender,ItemMean,training ratings,rmse,1.0350877653554498,recall_at_5,0.033959770239158055
+global,recommender,MostPopular,training ratings,rmse,1.0350877653554498,recall_at_5,0.03815070696289604
+global,recommender,Bias,training ratings,rmse,1.044399332873546,recall_at_5,0.03094988704059561
+global,recommender,ItemCF_k20,training ratings,rmse,1.0491963288214523,recall_at_5,0.01486353974042107
+global,recommender,ItemCF_k40,training ratings,rmse,1.0465241387309119,recall_at_5,0.02040123962121196
+global,recommender,ItemCF_k80,training ratings,rmse,1.043464825235615,recall_at_5,0.020109236027321575
+global,recommender,ALS_rank16_reg2,training ratings,rmse,1.054359001989942,recall_at_5,0.021924849061247306
+global,recommender,ALS_rank16_reg10,training ratings,rmse,1.0426234032550779,recall_at_5,0.024311659423505282
+global,recommender,ALS_rank16_reg30,training ratings,rmse,1.0437291371915414,recall_at_5,0.03374135195747673
+global,recommender,ALS_rank32_reg2,training ratings,rmse,1.0559771381937682,recall_at_5,0.01559366840088858
+global,recommender,ALS_rank32_reg10,training ratings,rmse,1.0427855856797001,recall_at_5,0.02465386485518153
+global,recommender,ALS_rank32_reg30,training ratings,rmse,1.0437286505405485,recall_at_5,0.03374135195747673
+global,recommender,WithinItemCluster,training ratings,rmse,1.0491963288214523,recall_at_5,0.014921063900568333
+global,recommender,WithinTextCluster,training ratings,rmse,1.0491963288214523,recall_at_5,0.014921063900568333
+warm,recommender_warm,GlobalMean,training ratings,rmse,1.2218428628005786,recall_at_5,0.01502863768606983
+warm,recommender_warm,ItemMean,training ratings,rmse,1.0942438913896748,recall_at_5,0.020541888525498406
+warm,recommender_warm,MostPopular,training ratings,rmse,1.0942438913896748,recall_at_5,0.04407639346536353
+warm,recommender_warm,Bias,training ratings,rmse,1.0325916690684827,recall_at_5,0.020838328516952626
+warm,recommender_warm,ItemCF_k20,training ratings,rmse,1.0869061566645246,recall_at_5,0.012021156915164432
+warm,recommender_warm,ItemCF_k40,training ratings,rmse,1.057085187236068,recall_at_5,0.009706329840074513
+warm,recommender_warm,ItemCF_k80,training ratings,rmse,1.0379209334532635,recall_at_5,0.007248762513727203
+warm,recommender_warm,ALS_rank16_reg2,training ratings,rmse,1.1227228442848072,recall_at_5,0.017496801432610697
+warm,recommender_warm,ALS_rank16_reg10,training ratings,rmse,1.0222996095582115,recall_at_5,0.031592773646331715
+warm,recommender_warm,ALS_rank16_reg30,training ratings,rmse,1.0298195781199324,recall_at_5,0.020957866158181692
+warm,recommender_warm,ALS_rank32_reg2,training ratings,rmse,1.1655215954833595,recall_at_5,0.022604508572861816
+warm,recommender_warm,ALS_rank32_reg10,training ratings,rmse,1.0249497577709468,recall_at_5,0.03351287737817792
+warm,recommender_warm,ALS_rank32_reg30,training ratings,rmse,1.0297360700110139,recall_at_5,0.021024258403567433
+warm,recommender_warm,WithinItemCluster,training ratings,rmse,1.0379209334532635,recall_at_5,0.013113409643658707
+warm,recommender_warm,WithinTextCluster,training ratings,rmse,1.0379209334532635,recall_at_5,0.01286971992479969

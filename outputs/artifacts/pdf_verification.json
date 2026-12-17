@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "pages": 18,
+  "horizontally_clipped_text_pages": [],
+  "empty_pages": [],
+  "page_details": [
+    {
+      "page": 1,
+      "characters": 2106,
+      "images": 0
+    },
+    {
+      "page": 2,
+      "characters": 1347,
+      "images": 1
+    },
+    {
+      "page": 3,
+      "characters": 2026,
+      "images": 0
+    },
+    {
+      "page": 4,
+      "characters": 1376,
+      "images": 2
+    },
+    {
+      "page": 5,
+      "characters": 2281,
+      "images": 0
+    },
+    {
+      "page": 6,
+      "characters": 1003,
+      "images": 1
+    },
+    {
+      "page": 7,
+      "characters": 1306,
+      "images": 1
+    },
+    {
+      "page": 8,
+      "characters": 2767,
+      "images": 0
+    },
+    {
+      "page": 9,
+      "characters": 1802,
+      "images": 0
+    },
+    {
+      "page": 10,
+      "characters": 2048,
+      "images": 1
+    },
+    {
+      "page": 11,
+      "characters": 2011,
+      "images": 0
+    },
+    {
+      "page": 12,
+      "characters": 2037,
+      "images": 0
+    },
+    {
+      "page": 13,
+      "characters": 580,
+      "images": 1
+    },
+    {
+      "page": 14,
+      "characters": 1513,
+      "images": 0
+    },
+    {
+      "page": 15,
+      "characters": 2476,
+      "images": 0
+    },
+    {
+      "page": 16,
+      "characters": 2312,
+      "images": 0
+    },
+    {
+      "page": 17,
+      "characters": 2257,
+      "images": 0
+    },
+    {
+      "page": 18,
+      "characters": 607,
+      "images": 0
+    }
+  ]
+}
