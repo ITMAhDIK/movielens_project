@@ -7,6 +7,11 @@ EXPECTED_COLUMNS = [
     "Invoice", "StockCode", "Description", "Quantity",
     "InvoiceDate", "Price", "Customer ID", "Country",
 ]
+COLUMN_ALIASES = {
+    "InvoiceNo": "Invoice",
+    "UnitPrice": "Price",
+    "CustomerID": "Customer ID",
+}
 
 
 def load_retail_workbook(path: str | Path) -> pd.DataFrame:
@@ -24,6 +29,7 @@ def load_retail_workbook(path: str | Path) -> pd.DataFrame:
     if not frames:
         raise ValueError("Workbook contains no worksheets.")
     data = pd.concat(frames, ignore_index=True)
+    data = data.rename(columns={key: value for key, value in COLUMN_ALIASES.items() if key in data.columns and value not in data.columns})
     missing = set(EXPECTED_COLUMNS) - set(data.columns)
     if missing:
         raise ValueError(f"Dataset schema mismatch; missing columns: {sorted(missing)}")
