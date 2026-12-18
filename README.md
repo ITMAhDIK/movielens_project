@@ -4,11 +4,11 @@ An end-to-end data-mining project built on the **UCI Online Retail II** dataset.
 
 ## Live project
 
-The GitHub Pages site is deployed from the `feat/online-retail-ii` branch through GitHub Actions:
+The GitHub Pages site is deployed from the repository's `main` branch through GitHub Actions:
 
 **https://itmahdik.github.io/movielens_project/**
 
-If Pages has not been enabled for this repository yet, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, save, and rerun the workflow.
+The deployment workflow runs the complete pipeline, builds the dashboard data, uploads a Pages artifact, and publishes it. Pull requests targeting `main` run the analysis and tests but do not deploy.
 
 ## Research scope
 
@@ -86,24 +86,11 @@ site/
 
 ## CI and deployment
 
-Every push to `feat/online-retail-ii`:
-1. Installs the pinned-range Python dependencies.
-2. Downloads the official dataset if absent.
-3. Runs all unit tests.
-4. Executes the complete data-mining pipeline.
-5. Uploads audit, EDA, modeling and dashboard artifacts.
-6. Builds and deploys the static dashboard to GitHub Pages.
-
-Pull requests targeting `main` run the analysis and tests but do not deploy the site. No branch is merged automatically.
+- Pushes to `feat/online-retail-ii` run the complete analysis and tests, without deploying.
+- Pull requests targeting `main` run the complete analysis and tests.
+- A push to `main` runs the same validation pipeline, builds the Pages artifact, and deploys the dashboard using the standard `github-pages` environment.
+- Generated analysis artifacts are retained by GitHub Actions for inspection.
 
 ## Project status
 
-The analysis and dashboard are implemented as a reproducible pipeline. The latest workflow run is the source of truth for full-dataset model results and deployment status; no model metric should be quoted until the workflow has completed successfully.
-
-## License and attribution
-
-Code in this repository is provided under the MIT License unless stated otherwise. The Online Retail II dataset remains subject to its UCI attribution and CC BY 4.0 terms. See `LICENSE`.
-
-## Web application
-
-The interactive dashboard lives in `site/`. GitHub Actions regenerates `site/data/dashboard.json` from the full analysis pipeline on every branch push and publishes the static site through GitHub Pages. The dashboard includes an executive overview, customer segment profiles, temporal prediction metrics, association rules, SKU co-purchase recommendations, and methodology notes. Generated analysis reports are also copied into the published site.
+The analysis and dashboard pipeline are implemented. The GitHub Actions workflow is configured to publish from `main`, because this repository's GitHub Pages deployment policy permits deployments from that branch.
