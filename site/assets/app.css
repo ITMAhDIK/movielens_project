@@ -42,3 +42,11 @@ td:first-child{font-family:"Vazirmatn",sans-serif}
 @media(max-width:1050px){.main{margin-right:240px;margin-left:0}}
 @media(max-width:800px){.sidebar{inset:0 0 0 auto;border-left:1px solid var(--line);border-right:0}.main{margin-right:66px;margin-left:0}.brand{justify-content:center}.nav-link.active{box-shadow:inset -2px 0 var(--accent)}}
 @media(max-width:560px){.main{margin-right:66px;margin-left:0}.hero h1{font-size:38px}.page-heading h1{line-height:1.5}.footer{gap:10px}}
+
+
+/* Site-wide Vazirmatn typography — applies to every component and responsive state. */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+html,body,body * ,body *::before,body *::after{font-family:'Vazirmatn',Tahoma,sans-serif !important;font-feature-settings:normal;font-kerning:normal}
+input,button,select,textarea{font:inherit !important}
+.presentation-cta{color:var(--accent)!important;border-color:#416b73!important;font-weight:700!important;white-space:nowrap}
+@media(max-width:560px){.presentation-cta{font-size:10px!important;padding:7px 8px!important}}
