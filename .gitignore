@@ -3,3 +3,6 @@ __pycache__/
 data/raw/
 *.zip
 outputs/notebook_run/
+
+retail/outputs/
+.pytest_cache/

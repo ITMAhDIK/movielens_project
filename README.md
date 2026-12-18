@@ -1,97 +1,96 @@
-# پروژه سوم داده‌کاوی — نسخه بازبینی‌شده
+# Retail Intelligence Lab — Online Retail II
 
-**گروه:** فاطمه افشار و مهدی کریمی
+An end-to-end data-mining project built on the **UCI Online Retail II** dataset. The repository includes reproducible data preparation, exploratory analysis, customer segmentation, temporal prediction, market-basket analysis, product recommendations, automated tests, and a public-facing dashboard.
 
-**Ú¯Ø²Ø§Ø±Ø´ Ø¢Ù†Ù„Ø§ÛŒÙ†:** https://itmahdik.github.io/movielens_project/ â€” Ú¯Ø²Ø§Ø±Ø´ ÙØ§Ø±Ø³ÛŒ: https://itmahdik.github.io/movielens_project/outputs/report_fa.html
+## Live project
 
-پیاده‌سازی تمام خواسته‌های صورت پروژه روی **MovieLens 100K**: آماده‌سازی داده، خوشه‌بندی کاربر و فیلم، طبقه‌بندی محبوبیت آینده فیلم، رگرسیون امتیاز، ItemCF، تجزیه ماتریس ALS، رتبه‌بندی، تحلیل خطا و متن عنوان فیلم.
+The GitHub Pages site is deployed from the repository's `main` branch through GitHub Actions:
 
-## ارائه به استاد
+**https://itmahdik.github.io/movielens_project/**
 
-- اسلایدهای دفاع (فارسی، راست‌به‌چپ، قابل چاپ): [presentation/slides.html](presentation/slides.html) — روی پیجز: https://itmahdik.github.io/movielens_project/presentation/slides.html
-- دموی تعاملی (پنج پیشنهاد هر پروتکل + جدول جامع مدل‌ها): [presentation/demo.html](presentation/demo.html)
-- یادداشت ارائه‌دهنده و پرسش‌های احتمالی: [presentation/SPEAKER_NOTES.md](presentation/SPEAKER_NOTES.md)
-- چک‌لیست روز ارائه و برنامه پشتیبان آفلاین: [presentation/CHECKLIST.md](presentation/CHECKLIST.md)
+The deployment workflow runs the complete pipeline, builds the dashboard data, uploads a Pages artifact, and publishes it. Pull requests targeting `main` run the analysis and tests but do not deploy.
 
-## شروع سریع
+## Research scope
 
-Python 3.11 یا جدیدتر. در پوشه پروژه، روی Windows:
+| Workstream | Method | Evaluation / output |
+|---|---|---|
+| Data audit & EDA | Pandas, descriptive statistics | Quality audit, monthly sales, geography, products |
+| Customer segmentation | RFM + StandardScaler + K-Means | Silhouette comparison, segment profiles |
+| Repeat-purchase prediction | Random Forest classifier | Strict temporal holdout, F1, precision, recall, ROC AUC |
+| Future revenue prediction | Random Forest regressor | Temporal holdout, MAE, RMSE, R², baseline MAE |
+| Market basket analysis | FP-Growth + association rules | Support, confidence, lift |
+| Product recommendations | Invoice-level item co-purchase | Top related products per SKU |
+| Frontend | HTML, CSS, JavaScript, Chart.js | Responsive interactive GitHub Pages dashboard |
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python run_project.py
-.\.venv\Scripts\python build_pdf.py
-.\.venv\Scripts\python recommend.py --user-id 42 --protocol warm --k 5
-```
+## Dataset
 
-در Linux/macOS مسیر Python برابر `.venv/bin/python` است. داده اصلی در اولین اجرا با HTTPS از GroupLens دانلود می‌شود؛ فایل خام در ZIP تحویل نیست. پس از دانلود، اجرای آفلاین ممکن است. اگر داده قبلاً دریافت شده، فایل‌های `u.data`، `u.item`، `u.user` و `README` را در `data/raw/ml-100k/` بگذارید. از داده مصنوعی استفاده نشده است. `requirements-lock.txt` نسخه‌های دقیق محیط اجرای تحویلی را ثبت می‌کند. زمان اجرای کامل به سخت‌افزار وابسته است و معمولاً چند دقیقه است.
+- **Source:** [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- **DOI:** [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D)
+- **Citation:** Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository.
+- **License:** UCI lists CC BY 4.0. Preserve attribution when redistributing or presenting derived results.
 
-ساخت PDF اختیاری است و به Chrome/Chromium/Edge نیاز دارد؛ HTML مستقل، راست‌به‌چپ و دارای تصاویر جاسازی‌شده همیشه ساخته می‌شود. اجرای دوباره `run_project.py` گزارش و دفترچه را از نو می‌سازد؛ پس برای تحویل دفترچه دارای خروجی، **پس از آن** دستور اجرای دفترچه را اجرا کنید.
+The preparation script downloads the official workbook when it is not already present. Raw input is kept under `data/raw/`; generated outputs are kept under `retail/outputs/`. Neither is intended to be manually edited.
 
-## دفترچه قابل اجرا
+## Run locally (Windows PowerShell)
 
-```powershell
-.\.venv\Scripts\python -m pip install -r requirements-notebook.txt
-.\.venv\Scripts\python execute_notebook.py
-```
-
-دفترچه `outputs/project.ipynb` گام‌های واقعی دریافت داده، تفکیک، ویژگی، خوشه، آموزش، مقایسه و پیشنهاد را اجرا می‌کند. خروجی محاسبات آن در `outputs/notebook_run` جدا ذخیره می‌شود. برای بازکردن تعاملی از محیط Jupyter/VS Code با کرنل همین Python استفاده کنید. فایل تحویلی با یک کرنل واقعی از ابتدا تا انتها اجرا و خروجی‌هایش ذخیره شده است.
-
-## فایل‌های تحویل
-
-| فایل | محتوا |
-| --- | --- |
-| `outputs/report_fa.pdf` | گزارش نهایی فارسی برای چاپ و تحویل |
-| `outputs/report_fa.html` | گزارش مستقل با تصاویر و جداول |
-| `outputs/project.ipynb` | دفترچه تحلیل و آموزش قابل اجرا |
-| `outputs/metrics/executive_summary.csv` | نتیجه مدل‌های منتخب با بازه اطمینان |
-| `outputs/metrics/all_models.csv` | جدول جامع هر دو پروتکل |
-| `outputs/metrics/*_search.csv` | شبکه جست‌وجو و انتخاب پارامتر با اعتبارسنجی |
-| `outputs/metrics/*_uncertainty.csv` | bootstrap زوجیِ مقادیر و اختلاف‌ها |
-| `outputs/recommendations.csv` | پنج پیشنهاد سناریوی جهانی |
-| `outputs/warm/recommendations.csv` | پنج پیشنهاد سناریوی کاربران دارای سابقه |
-| `outputs/models/` و `outputs/warm/models/` | مدل منتخب نظارت‌شده و snapshot پیشنهاددهنده |
-| `DELIVERABLES.md` | تطبیق خواسته‌های PDF با خروجی |
-| `REVIEW.md` | یافته‌های بازبینی، اصلاحات و محدودیت باقی‌مانده |
-
-کدها در `src/data.py`، `src/supervised.py`، `src/recommenders.py`، `src/statistics.py` و `src/reporting.py` هستند. دستور توصیه‌گر نمونه:
+Python 3.11 is used in CI.
 
 ```powershell
-.\.venv\Scripts\python recommend.py --user-id 42 --protocol global --k 5 --output user42.csv
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r retail/requirements.txt
+
+python retail/scripts/prepare_data.py
+python -m pytest retail/tests -q
+python retail/scripts/run_audit.py
+python retail/scripts/run_eda.py
+python retail/scripts/run_full_pipeline.py
 ```
 
-شناسه کاربر باید ۱ تا ۹۴۳ باشد. این دستور از snapshot ارزیابی در ابتدای بازه آزمون استفاده می‌کند؛ مدل تولیدی بازآموزی‌شده روی کل داده نیست. در MostPopular ستون ranking_score فراوانی مشاهده را نشان می‌دهد و predicted_rating از ItemMean می‌آید؛ این دو مفهوم واحد یکسان ندارند.
-
-## طرح ارزیابی
-
-**global:** امتیازها به ترتیب زمان جهانی به حدود ۵۰٪ تاریخچه، ۲۰٪ آموزش، ۱۵٪ اعتبارسنجی و ۱۵٪ آزمون تقسیم می‌شوند؛ timestamp مساوی از مرز جدا نمی‌شود. تمام ویژگی‌های وابسته به امتیاز و خوشه‌های نظارت‌شده فقط از تاریخچه‌اند. دو مدل طبقه‌بندی و دو رگرسور روی بخش آموزش برازش می‌شوند. مدل‌های اشتراکی از تاریخچه+آموزش استفاده می‌کنند. حدود ۹۰٪ تعامل‌های آزمون کاربر فاقد سابقه آموزش دارند؛ این سناریو عمدتاً شروع سرد است. رتبه‌بندی فقط فیلم‌های منتشرشده یا مشاهده‌شده تا ابتدای هر بازه را مجاز می‌داند.
-
-**warm:** حدود ۷۰/۱۵/۱۵ امتیازهای هر کاربر با ترتیب زمانی خودش و بدون شکستن timestamp مشترک تقسیم می‌شوند. همه کاربران سابقه آموزش دارند. ویژگی‌ها و خوشه‌ها فقط از train همین پروتکل بازسازی می‌شوند. این آزمایش تکمیل ترجیح با کاتالوگ ثابت است؛ ترتیب جهانی کاربران حفظ نمی‌شود و نباید آن را ارزیابی استقرار در یک تاریخ تقویمی دانست.
-
-طبقه‌بندی در سطح فیلم و بازه آینده است: میانگین امتیاز بازه هدف >۳٫۵، با حداقل پنج امتیاز در همان بازه. میانگین هدف ویژگی نیست. یک فیلم می‌تواند در چند بازه حضور داشته باشد؛ هدف پیش‌بینی محبوبیت آینده کاتالوگ موجود است. عنوان و مشخصات ثابت کاربران/فیلم‌ها از پیش موجود فرض می‌شوند؛ TF-IDF/SVD بدون برچسب روی کاتالوگ برازش می‌شود.
-
-در مدل‌های نظارت‌شده، انتخاب پارامتر هر خانواده فقط با اعتبارسنجی در سطح مرجع انجام و برای همه مقایسه‌های ویژگی ثابت می‌ماند. تمام تنظیمات نامزد پیشنهاددهنده با اعتبارسنجی ارزیابی می‌شوند. آزمون دوباره وارد آموزش نمی‌شود. مقایسه خانواده‌های نظارت‌شده و اشتراکی علاوه بر الگوریتم، روش مصرف داده متفاوتی دارد.
-
-در رتبه‌بندی، فیلم‌های دیده‌شده در آموزش و، هنگام آزمون، در اعتبارسنجی حذف می‌شوند. کاندید تمام کاتالوگ مجاز است؛ منفی نمونه‌گیری نمی‌شود. امتیاز ≥۴ مرتبط است. Precision@5 مخرج ثابت پنج و Recall@5 مخرج تمام مرتبط‌های مجازِ دیده‌نشده دارد؛ محدودیت خوشه مخرج را کوچک نمی‌کند. کاربران بدون آیتم مرتبط از میانگین کنار گذاشته و تعداد/سهمشان ثبت می‌شود. NDCG@5، HitRate@5، پوشش کاتالوگ و نگهداشت مرتبط‌ها نیز گزارش می‌شوند. بازخورد مشاهده‌نشده الزاماً منفی نیست.
-
-عدم‌قطعیت با ۱۰۰۰ bootstrap فیلم‌محور برای طبقه‌بندی و کاربرمحور برای امتیاز/رتبه‌بندی برآورد می‌شود. اختلاف‌ها زوجی‌اند و بازه‌ها به مدل برازش‌شده مشروط‌اند. **نسخه اول آزمون این داده را دیده است؛ بازبینی اکتشافی است و ادعای آزمون مستقل و دست‌نخورده ندارد.** برای تأیید باید تنظیمات قفل و یک بازه/داده تازه آزمایش شود.
-
-## کنترل صحت
+The complete dashboard data is generated at `site/data/dashboard.json`. To preview the static site locally, serve the `site/` directory with any static HTTP server, for example:
 
 ```powershell
-.\.venv\Scripts\python -m unittest discover -s tests -v
-.\.venv\Scripts\python verify_outputs.py
+python -m http.server 8000 --directory site
 ```
 
-۱۳ آزمون با نمونه‌های کوچکِ قابل محاسبه، مرز زمانی، مخرج رتبه‌بندی، دسترس‌پذیری، پوشش، رفتار شروع سرد، محدودیت خوشه و bootstrap را کنترل می‌کنند. ابزار دوم از پیش‌بینی‌های ذخیره‌شده معیارها را دوباره محاسبه، مدل‌ها را بازخوانی و خروجی snapshot را بازتولید می‌کند. نتیجه در `outputs/artifacts/verification.json` ثبت می‌شود؛ وضعیت اجرای همه سلول‌های دفترچه نیز مشخص است.
+Then open `http://localhost:8000`.
 
-پس از اجرای دفترچه و کنترل خروجی‌ها، دستور `python package_project.py` بسته ZIP نسخه دوم را می‌سازد. فایل manifest داخل آن اندازه و SHA-256 فایل‌ها را ثبت می‌کند؛ داده خام، کش و خروجی تکراری notebook_run وارد بسته نمی‌شوند.
+## Repository map
 
-## داده و ارجاع
+```text
+retail/
+  scripts/       dataset preparation, audit, EDA, full pipeline
+  src/           data views, RFM features, EDA, modeling
+  tests/         unit tests for data, features, EDA and models
+  outputs/       generated local analysis artifacts (gitignored)
+site/
+  index.html     dashboard application
+  assets/        responsive styling, charts and favicon
+  data/          generated dashboard JSON (CI build output)
+.github/
+  workflows/     test, analysis, artifact and Pages deployment
+```
 
-https://grouplens.org/datasets/movielens/100k/
+## Methodology and safeguards
 
-F. Maxwell Harper and Joseph A. Konstan. 2015. *The MovieLens Datasets: History and Context*. ACM TiiS 5(4), Article 19. https://doi.org/10.1145/2827872
+- Raw cancellation and return rows are retained in the audit layer.
+- Positive-sales summaries exclude cancellation invoices, non-positive quantities/prices and invalid timestamps.
+- Rows without a Customer ID remain eligible for transaction-level product and country summaries, but not customer-level models.
+- Duplicate rows are reported, not silently deleted.
+- Revenue is Quantity × Price in GBP. It is gross positive-line revenue until returns are matched to original purchases; it is not net accounting revenue.
+- Predictive features use only transactions before the observation cutoff. Future labels use the subsequent 90-day horizon. Training cutoffs are separated from the final test cutoff by the label horizon.
+- Customer/product identifiers are categorical keys, not ordinal quantities.
+- Co-purchase rules and recommendations are associative, not causal.
+- Segment names are heuristic summaries of cluster profiles, not verified customer personas.
 
-مجوز اصلی پس از دریافت در `data/raw/ml-100k/README` موجود است. داده خام را بدون مجوز جدا بازتوزیع نکنید. متن این پروژه فقط عنوان فیلم است؛ خلاصه داستان، متن نقد یا ادعای کسب قطعی نمره اضافه وجود ندارد.
+## CI and deployment
+
+- Pushes to `feat/online-retail-ii` run the complete analysis and tests, without deploying.
+- Pull requests targeting `main` run the complete analysis and tests.
+- A push to `main` runs the same validation pipeline, builds the Pages artifact, and deploys the dashboard using the standard `github-pages` environment.
+- Generated analysis artifacts are retained by GitHub Actions for inspection.
+
+## Project status
+
+The analysis and dashboard pipeline are implemented. The GitHub Actions workflow is configured to publish from `main`, because this repository's GitHub Pages deployment policy permits deployments from that branch.
