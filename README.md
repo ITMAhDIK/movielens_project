@@ -103,3 +103,7 @@ The analysis and dashboard are implemented as a reproducible pipeline. The lates
 ## License and attribution
 
 Code in this repository is provided under the MIT License unless stated otherwise. The Online Retail II dataset remains subject to its UCI attribution and CC BY 4.0 terms. See `LICENSE`.
+
+## Web application
+
+The interactive dashboard lives in `site/`. GitHub Actions regenerates `site/data/dashboard.json` from the full analysis pipeline on every branch push and publishes the static site through GitHub Pages. The dashboard includes an executive overview, customer segment profiles, temporal prediction metrics, association rules, SKU co-purchase recommendations, and methodology notes. Generated analysis reports are also copied into the published site.
