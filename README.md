@@ -22,7 +22,7 @@ python -m venv .venv
 .\.venv\Scripts\python retail/scripts/run_audit.py
 ```
 
-خروجی‌های محلی در `data/raw/online_retail_ii/` و `retail/outputs/` ساخته می‌شوند و وارد Git نمی‌شوند.
+خروجی‌های محلی در `data/raw/online_retail_ii/` و `retail/outputs/` ساخته می‌شوند و وارد Git نمی‌شوند. آزمون‌های واحد: `python -m pytest retail/tests -q`.
 
 ## دامنه علمی پروژه
 
