@@ -49,9 +49,9 @@ def customer_segmentation(sales: pd.DataFrame) -> dict:
     scaled = StandardScaler().fit_transform(matrix)
     candidates = []
     for k in range(2, min(7, len(rfm))):
-        model = KMeans(n_clusters=k, random_state=42, n_init=10)
+        model = KMeans(n_clusters=k, random_state=42, n_init=5)
         labels = model.fit_predict(scaled)
-        score = silhouette_score(scaled, labels, sample_size=min(2000, len(rfm)), random_state=42)
+        score = silhouette_score(scaled, labels, sample_size=min(1000, len(rfm)), random_state=42)
         candidates.append((float(score), k, labels, model))
     if not candidates:
         return {"status": "insufficient_data", "customers": int(len(rfm)), "clusters": []}
@@ -135,7 +135,7 @@ def temporal_prediction(sales: pd.DataFrame) -> dict:
     y_train = train["RepeatPurchase"].astype(int)
     y_test = test["RepeatPurchase"].astype(int)
     classifier = RandomForestClassifier(
-        n_estimators=250, min_samples_leaf=4, class_weight="balanced",
+        n_estimators=120, min_samples_leaf=4, class_weight="balanced",
         random_state=42, n_jobs=-1,
     )
     classifier.fit(X_train, y_train)
@@ -174,7 +174,7 @@ def temporal_prediction(sales: pd.DataFrame) -> dict:
     return {"classification": classification, "regression": regression}
 
 
-def basket_analysis(sales: pd.DataFrame, top_n_products: int = 80) -> dict:
+def basket_analysis(sales: pd.DataFrame, top_n_products: int = 40) -> dict:
     invoice_counts = sales.groupby("StockCode")["Invoice"].nunique().sort_values(ascending=False)
     products = invoice_counts.head(top_n_products).index.astype(str).tolist()
     subset = sales.loc[sales["StockCode"].astype(str).isin(products)]
@@ -185,10 +185,10 @@ def basket_analysis(sales: pd.DataFrame, top_n_products: int = 80) -> dict:
     encoder = TransactionEncoder()
     encoded = encoder.fit(baskets.tolist()).transform(baskets.tolist(), sparse=True)
     basket_df = pd.DataFrame.sparse.from_spmatrix(encoded, columns=encoder.columns_)
-    frequent = fpgrowth(basket_df, min_support=0.003, use_colnames=True, max_len=3)
+    frequent = fpgrowth(basket_df, min_support=0.005, use_colnames=True, max_len=3)
     if frequent.empty:
         return {"status": "no_frequent_itemsets", "baskets": int(len(baskets)), "rules": []}
-    rules = association_rules(frequent, metric="confidence", min_threshold=0.15)
+    rules = association_rules(frequent, metric="confidence", min_threshold=0.20)
     if rules.empty:
         return {"status": "no_rules", "baskets": int(len(baskets)), "frequent_itemsets": int(len(frequent)), "rules": []}
     rules = rules.sort_values(["lift", "confidence", "support"], ascending=False).head(30)
@@ -204,7 +204,7 @@ def basket_analysis(sales: pd.DataFrame, top_n_products: int = 80) -> dict:
             "frequent_itemsets": int(len(frequent)), "rules": output}
 
 
-def product_recommendations(sales: pd.DataFrame, top_n_products: int = 60) -> dict:
+def product_recommendations(sales: pd.DataFrame, top_n_products: int = 40) -> dict:
     popular = sales.groupby("StockCode")["Invoice"].nunique().sort_values(ascending=False).head(top_n_products)
     codes = popular.index.astype(str).tolist()
     subset = sales.loc[sales["StockCode"].astype(str).isin(codes)]
