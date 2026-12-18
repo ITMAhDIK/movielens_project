@@ -1,6 +1,5 @@
 
 /* Persian / RTL interface */
-@font-face{font-family:Vazirmatn;src:url("https://fonts.gstatic.com/s/vazirmatn/v13/Dxxp8j-TMXf-llR8aM0.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 :root{font-family:"Vazirmatn",Tahoma,sans-serif}
 html{direction:rtl;scroll-behavior:smooth}
 body{direction:rtl;text-align:right;font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.75}
