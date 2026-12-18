@@ -35,3 +35,6 @@ Build a reproducible end-to-end data-mining study. Raw source rows remain immuta
 1. Repeat purchase: at least one valid purchase in a fixed future horizon (initial candidate: 90 days).
 2. Future monetary value: total positive-sales revenue per customer during a fixed future horizon, with zero-purchase customers retained.
 3. Product affinity: co-occurrence within an invoice; evaluate recommendations on future invoices only.
+
+## Continuous integration
+The branch CI runs the full-data audit and EDA, executes unit tests, and uploads generated reports and charts as a 30-day workflow artifact. The final phase gate requires a successful workflow run.
