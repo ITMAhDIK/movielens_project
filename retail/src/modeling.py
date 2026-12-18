@@ -174,7 +174,7 @@ def temporal_prediction(sales: pd.DataFrame) -> dict:
     return {"classification": classification, "regression": regression}
 
 
-def basket_analysis(sales: pd.DataFrame, top_n_products: int = 40) -> dict:
+def basket_analysis(sales: pd.DataFrame, top_n_products: int = 30) -> dict:
     invoice_counts = sales.groupby("StockCode")["Invoice"].nunique().sort_values(ascending=False)
     products = invoice_counts.head(top_n_products).index.astype(str).tolist()
     subset = sales.loc[sales["StockCode"].astype(str).isin(products)]
@@ -185,7 +185,7 @@ def basket_analysis(sales: pd.DataFrame, top_n_products: int = 40) -> dict:
     encoder = TransactionEncoder()
     encoded = encoder.fit(baskets.tolist()).transform(baskets.tolist(), sparse=True)
     basket_df = pd.DataFrame.sparse.from_spmatrix(encoded, columns=encoder.columns_)
-    frequent = fpgrowth(basket_df, min_support=0.005, use_colnames=True, max_len=3)
+    frequent = fpgrowth(basket_df, min_support=0.005, use_colnames=True, max_len=2)
     if frequent.empty:
         return {"status": "no_frequent_itemsets", "baskets": int(len(baskets)), "rules": []}
     rules = association_rules(frequent, metric="confidence", min_threshold=0.20)
