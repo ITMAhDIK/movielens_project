@@ -1,0 +1,82 @@
+from __future__ import annotations
+
+from pathlib import Path
+import pandas as pd
+
+EXPECTED_COLUMNS = [
+    "Invoice", "StockCode", "Description", "Quantity",
+    "InvoiceDate", "Price", "Customer ID", "Country",
+]
+
+
+def load_retail_workbook(path: str | Path) -> pd.DataFrame:
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Dataset not found at {path}. Run retail/scripts/prepare_data.py first."
+        )
+    frames = []
+    workbook = pd.ExcelFile(path, engine="openpyxl")
+    for sheet in workbook.sheet_names:
+        frame = pd.read_excel(workbook, sheet_name=sheet)
+        frame["SourceSheet"] = sheet
+        frames.append(frame)
+    if not frames:
+        raise ValueError("Workbook contains no worksheets.")
+    data = pd.concat(frames, ignore_index=True)
+    missing = set(EXPECTED_COLUMNS) - set(data.columns)
+    if missing:
+        raise ValueError(f"Dataset schema mismatch; missing columns: {sorted(missing)}")
+    data["InvoiceDate"] = pd.to_datetime(data["InvoiceDate"], errors="coerce")
+    for column in ("Quantity", "Price", "Customer ID"):
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+    return data
+
+
+def build_quality_audit(data: pd.DataFrame) -> dict:
+    invoice = data["Invoice"].astype("string").str.strip()
+    cancelled = invoice.str.upper().str.startswith("C", na=False)
+    return {
+        "rows": int(len(data)),
+        "columns": [str(column) for column in data.columns],
+        "duplicate_rows": int(data.duplicated().sum()),
+        "missing_values": {
+            str(column): int(count)
+            for column, count in data.isna().sum().items()
+        },
+        "cancelled_invoice_rows": int(cancelled.sum()),
+        "negative_quantity_rows": int(data["Quantity"].lt(0).sum()),
+        "zero_or_negative_price_rows": int(data["Price"].le(0).sum()),
+        "missing_customer_id_rows": int(data["Customer ID"].isna().sum()),
+        "invalid_invoice_date_rows": int(data["InvoiceDate"].isna().sum()),
+        "date_min": (
+            data["InvoiceDate"].min().isoformat()
+            if data["InvoiceDate"].notna().any() else None
+        ),
+        "date_max": (
+            data["InvoiceDate"].max().isoformat()
+            if data["InvoiceDate"].notna().any() else None
+        ),
+        "unique_customers_nonmissing": int(data["Customer ID"].nunique()),
+        "unique_products": int(data["StockCode"].nunique()),
+        "unique_invoices": int(data["Invoice"].nunique()),
+        "countries": int(data["Country"].nunique()),
+    }
+
+
+def prepare_sales_lines(data: pd.DataFrame) -> pd.DataFrame:
+    """Positive sales modeling view; raw cancellation/return rows remain auditable."""
+    invoice = data["Invoice"].astype("string").str.strip()
+    valid = (
+        data["Customer ID"].notna()
+        & data["InvoiceDate"].notna()
+        & data["Quantity"].gt(0)
+        & data["Price"].gt(0)
+        & ~invoice.str.upper().str.startswith("C", na=False)
+    )
+    sales = data.loc[valid].copy()
+    sales["Revenue"] = sales["Quantity"] * sales["Price"]
+    sales["Customer ID"] = sales["Customer ID"].astype("int64").astype("string")
+    sales["Invoice"] = sales["Invoice"].astype("string")
+    sales["StockCode"] = sales["StockCode"].astype("string")
+    return sales
