@@ -1,172 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پروژه داده‌کاوی MovieLens 100K — فاطمه افشار و مهدی کریمی</title>
-<meta name="description" content="پروژه سوم داده‌کاوی روی MovieLens 100K: خوشه‌بندی، طبقه‌بندی، رگرسیون، ItemCF، تجزیه ماتریس ALS و رتبه‌بندی با دو پروتکل ارزیابی global و warm. گروه: فاطمه افشار و مهدی کریمی.">
-<meta name="theme-color" content="#0a0d16">
-<link rel="preload" href="assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url=site/">
+<title>انتقال به آزمایشگاه هوشمندی خرده‌فروشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#e9f0f8;font:16px Vazirmatn,Tahoma,sans-serif;text-align:center;padding:24px}a{color:#78e0c3}</style>
 </head>
-<body id="top" data-backtotop>
-<header class="topbar"><div class="wrap">
-<a class="brand" href="#top" aria-label="صفحه اصلی — بازگشت به بالا">🎬 MovieLens<span class="dot">.</span>100K</a>
-<nav class="mainnav" aria-label="ناوبری اصلی">
-<a href="#about">درباره</a>
-<a href="#methods">روش‌ها</a>
-<a href="#demo-preview">دمو</a>
-<a href="#team">گروه</a>
-<a href="presentation/slides.html">اسلایدها</a>
-<a href="presentation/demo.html">دموی تعاملی</a>
-<a href="outputs/report_fa.html">گزارش</a>
-<a href="outputs/project.ipynb">دفترچه</a>
-<a href="https://github.com/ITMAhDIK/movielens_project">کد منبع</a>
-</nav>
-</div></header>
-
-<div class="hero"><div class="wrap">
-<span class="kicker">پروژه سوم درس داده‌کاوی</span>
-<h1>تحلیل و پیشنهاد فیلم با<br><span class="grad">MovieLens 100K</span></h1>
-<p class="lead">خوشه‌بندی کاربر و فیلم، طبقه‌بندی محبوبیت آینده، رگرسیون امتیاز، سیستم پیشنهاددهنده (ItemCF و ALS) و ویژگی متنی عنوان فیلم — با ارزیابی زمانیِ بدون نشت داده در دو پروتکل <span class="num">global</span> و <span class="num">warm</span>.</p>
-<div class="group"><span class="label">گروه:</span>
-<span class="person"><span class="avatar" aria-hidden="true">ف</span>فاطمه افشار</span>
-<span class="person"><span class="avatar" aria-hidden="true">م</span>مهدی کریمی</span>
-</div>
-<div class="cta">
-<a class="btn primary" href="presentation/slides.html">🎤 اسلایدهای ارائه</a>
-<a class="btn gold" href="presentation/demo.html">🧪 دموی تعاملی</a>
-<a class="btn" href="outputs/report_fa.html">📄 گزارش نهایی</a>
-</div>
-</div></div>
-
-<main class="wrap">
-
-<section class="block" id="about">
-<h2>درباره پروژه</h2>
-<p class="sub">مسئله، داده و پرسش اصلی پژوهش</p>
-<div class="about-grid">
-<article class="card"><span class="tag">مسئله</span><h3>از تاریخچه امتیازها، آینده را پیش‌بینی کن</h3>
-<p>پلتفرم‌های فیلم باید از میان هزاران عنوان، چند فیلم درست را به هر کاربر پیشنهاد دهند. این پروژه چهار خانواده مسئله داده‌کاوی را روی یک داده واقعی کنار هم می‌نشاند: خوشه‌بندی برای کشف ساختار پنهان، طبقه‌بندی محبوبیت آینده فیلم، رگرسیون امتیاز و سیستم پیشنهاددهنده — و می‌پرسد خوشه و متن عنوان واقعاً چقدر به مدل‌ها کمک می‌کنند.</p></article>
-<article class="card"><span class="tag">داده</span><h3>MovieLens 100K</h3>
-<p><span class="num">100,000</span> امتیاز از <span class="num">943</span> کاربر به <span class="num">1,682</span> فیلم، با سن، جنسیت و شغل کاربران و ۱۹ ژانر فیلم‌ها. چگالی ماتریس فقط <span class="num">6.30%</span> است؛ یعنی مسئله ذاتاً تنک و شروع سرد در آن جدی است. متن موجود فقط عنوان فیلم است.</p></article>
-</div>
-</section>
-
-<section class="block" aria-label="داده در یک نگاه">
-<div class="stats">
-<div class="stat"><b>100,000</b><span>امتیاز ۱ تا ۵</span></div>
-<div class="stat"><b>943</b><span>کاربر</span></div>
-<div class="stat"><b>1,682</b><span>فیلم</span></div>
-<div class="stat"><b>6.30%</b><span>چگالی ماتریس امتیاز</span></div>
-</div>
-</section>
-
-<section class="block">
-<h2>نتایج کلیدی</h2>
-<p class="sub">عددها از خروجی واقعی پروژه‌اند و بازه اطمینان ۹۵٪ با bootstrap زوجی ۱۰۰۰ بار محاسبه شده است. پیام اصلی: مدل پیچیده همیشه برنده نیست؛ baselineهای قوی در چند مسئله هم‌سطح یا بهتر از مدل‌های یادگیرنده‌اند.</p>
-<div class="cards">
-<article class="card"><span class="tag">طبقه‌بندی محبوبیت فیلم</span><h3>LogisticRegression / item_only</h3><div class="big">0.7974 <small>F1-macro</small></div><div class="ci">[0.7712, 0.8259]</div><p>تاریخچه فیلم قوی‌ترین سیگنال است؛ خوشه و عنوان ارزش افزوده پایدار ندادند.</p></article>
-<article class="card"><span class="tag">رگرسیون امتیاز</span><h3>HistGradientBoosting / with_text</h3><div class="big">1.0419 <small>RMSE</small></div><p>بهبود کوچک ولی معنادار با ویژگی متنی عنوان فیلم (TF-IDF + SVD).</p></article>
-<article class="card"><span class="tag">پیشنهاددهنده — global</span><h3>ItemMean / MostPopular</h3><div class="big">1.0351 <small>RMSE</small></div><p>در رتبه‌بندی <span class="num">Recall@5 = 0.0382</span>؛ با <span class="num">89.95%</span> شروع سرد، محبوبیت برنده است.</p></article>
-<article class="card"><span class="tag">پیشنهاددهنده — warm</span><h3>ALS rank16 reg10</h3><div class="big">1.0223 <small>RMSE</small></div><p>با سابقه کاربر، تجزیه ماتریس خطای امتیاز را کم می‌کند؛ <span class="num">Recall@5</span> محبوبیت <span class="num">0.0441</span> می‌ماند.</p></article>
-<article class="card"><span class="tag">خوشه‌بندی</span><h3>کاربر، فیلم و فیلم+عنوان</h3><div class="big">k = 3</div><p>هر سه مسیر با قید حداقل اندازه خوشه و سنجش پایداری ARI انتخاب شدند و به مدل‌های بعدی وصل‌اند.</p></article>
-<article class="card"><span class="tag">متن (نمره اضافه)</span><h3>عنوان فیلم ← TF-IDF ← SVD</h3><div class="big">548 <small>واژه</small></div><p>متن موجود فقط عنوان است، نه خلاصه داستان؛ سقف اثرش در گزارش شفاف اندازه‌گیری شده.</p></article>
-</div>
-</section>
-
-<section class="block">
-<h2>خط لوله پروژه</h2>
-<p class="sub">از داده خام تا پیشنهاد پنج فیلم، بدون نشت داده: همه ویژگی‌ها فقط از گذشته ساخته می‌شوند.</p>
-<div class="pipeline">
-<div class="step"><div class="n">۱</div><h3>آماده‌سازی داده</h3><p>ممیزی داده، سه جدول امتیاز/فیلم/کاربر و تقسیم زمانی global و warm.</p></div>
-<div class="step"><div class="n">۲</div><h3>خوشه‌بندی</h3><p>کاربر، فیلم و فیلم+عنوان؛ شناسه خوشه به‌عنوان ویژگی مدل‌های بعدی.</p></div>
-<div class="step"><div class="n">۳</div><h3>طبقه‌بندی و رگرسیون</h3><p>دو مدل از هر خانواده، پنج سطح ویژگی، مقایسه با/بدون خوشه و متن.</p></div>
-<div class="step"><div class="n">۴</div><h3>پیشنهاددهنده</h3><p>ItemCF، ALS و baselineها؛ خطای امتیاز و رتبه‌بندی Precision/Recall@5.</p></div>
-<div class="step"><div class="n">۵</div><h3>تحلیل و عدم‌قطعیت</h3><p>تحلیل خطا به تفکیک ژانر/خوشه/کاربر و bootstrap زوجی اختلاف‌ها.</p></div>
-</div>
-</section>
-
-
-<section class="block" id="methods">
-<h2>روش‌ها</h2>
-<p class="sub">هر خانواده مسئله با حداقل دو مدل و baseline قوی مقایسه شده است.</p>
-<div class="methods">
-<article class="method"><div class="ico">🧩</div><h3>خوشه‌بندی</h3><p>کاربر، فیلم و فیلم+عنوان با قید حداقل اندازه خوشه و سنجش پایداری؛ شناسه خوشه وارد مدل‌های بعدی می‌شود.</p><div class="meta">k = 3 در هر سه مسیر</div></article>
-<article class="method"><div class="ico">🏷️</div><h3>طبقه‌بندی محبوبیت</h3><p>LogisticRegression و RandomForest روی پنج سطح ویژگی؛ Accuracy، Precision، Recall، F1 و ماتریس درهم‌ریختگی.</p><div class="meta">F1-macro = <span class="num">0.7974</span></div></article>
-<article class="method"><div class="ico">📈</div><h3>رگرسیون امتیاز</h3><p>Ridge و HistGradientBoosting؛ اثر افزودن کاربر، خوشه و متن به ویژگی فیلم جدا جدا اندازه‌گیری شده.</p><div class="meta">RMSE = <span class="num">1.0419</span></div></article>
-<article class="method"><div class="ico">🎯</div><h3>ItemCF</h3><p>فیلترینگ اشتراکی مبتنی بر آیتم با همسایه‌های k=20/40/80 و نسخه محدودشده به خوشه فیلم.</p><div class="meta">خطای امتیاز + رتبه‌بندی</div></article>
-<article class="method"><div class="ico">🧮</div><h3>تجزیه ماتریس ALS</h3><p>عامل‌های پنهان رتبه ۱۶ و ۳۲ با تنظیم‌های مختلف؛ بهترین خطای امتیاز در پروتکل warm.</p><div class="meta">RMSE warm = <span class="num">1.0223</span></div></article>
-<article class="method"><div class="ico">✍️</div><h3>ویژگی متنی</h3><p>عنوان فیلم با TF-IDF (۵۴۸ واژه) و SVD به ۱۶ مؤلفه؛ خوشه متنی و مقایسه با/بدون متن در هر دو مسئله نظارت‌شده.</p><div class="meta">نمره اضافه متن</div></article>
-</div>
-</section>
-
-<section class="block">
-<h2>از داده تا نتیجه، تصویری</h2>
-<p class="sub">شکل‌های واقعی خروجی پروژه‌اند.</p>
-<div class="figs">
-<figure><img src="outputs/figures/eda.png" alt="تحلیل اکتشافی داده MovieLens" loading="lazy"><figcaption>شناخت داده: توزیع امتیازها و فعالیت کاربران و فیلم‌ها</figcaption></figure>
-<figure><img src="outputs/figures/clustering.png" alt="نتیجه خوشه‌بندی کاربران و فیلم‌ها" loading="lazy"><figcaption>خوشه‌بندی کاربران و فیلم‌ها و انتخاب تعداد خوشه</figcaption></figure>
-<figure><img src="outputs/figures/recommendation_comparison.png" alt="مقایسه روش‌های پیشنهاددهنده" loading="lazy"><figcaption>مقایسه پیشنهاددهنده‌ها: خطای امتیاز در برابر کیفیت رتبه‌بندی</figcaption></figure>
-<figure><img src="outputs/figures/confusion_matrix.png" alt="ماتریس درهم‌ریختگی طبقه‌بندی محبوبیت" loading="lazy"><figcaption>ماتریس درهم‌ریختگی مدل منتخب طبقه‌بندی محبوبیت فیلم</figcaption></figure>
-</div>
-</section>
-
-
-<section class="block" id="demo-preview">
-<h2>پیش‌نمایش دمو</h2>
-<p class="sub">پنج پیشنهاد واقعی کاربر نمونه 294 در پروتکل global؛ نسخه کامل با پروتکل warm و جدول ۶۳ مدل در صفحه دموست.</p>
-<div class="demo-preview">
-<div class="recs">
-<article class="rec"><span class="rank">رتبه 1</span><h3>Raiders of the Lost Ark</h3><div class="year">1981</div><div class="genres"><span class="chip">Action</span><span class="chip">Adventure</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.263</b></div></article>
-<article class="rec"><span class="rank">رتبه 2</span><h3>Pulp Fiction</h3><div class="year">1994</div><div class="genres"><span class="chip">Crime</span><span class="chip">Drama</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.073</b></div></article>
-<article class="rec"><span class="rank">رتبه 3</span><h3>Silence of the Lambs, The</h3><div class="year">1991</div><div class="genres"><span class="chip">Drama</span><span class="chip">Thriller</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.297</b></div></article>
-<article class="rec"><span class="rank">رتبه 4</span><h3>Empire Strikes Back, The</h3><div class="year">1980</div><div class="genres"><span class="chip">Action</span><span class="chip">Sci-Fi</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>4.218</b></div></article>
-<article class="rec"><span class="rank">رتبه 5</span><h3>Back to the Future</h3><div class="year">1985</div><div class="genres"><span class="chip">Comedy</span><span class="chip">Sci-Fi</span></div><div class="score"><span>امتیاز پیش‌بینی</span><b>3.871</b></div></article>
-</div>
-<div class="cta" style="margin-top:22px"><a class="btn gold" href="presentation/demo.html">🧪 باز کردن دموی کامل</a></div>
-</div>
-</section>
-
-<section class="block">
-<h2>دسترسی سریع</h2>
-<p class="sub">همه‌چیز برای ارائه، تحویل و بازتولید.</p>
-<div class="links">
-<a class="linkcard" href="presentation/slides.html"><div class="ico">🎤</div><h3>اسلایدهای ارائه</h3><p>۱۶ اسلاید فارسی راست‌به‌چپ برای دفاع، با ناوبری صفحه‌کلید و قابل چاپ.</p></a>
-<a class="linkcard" href="presentation/demo.html"><div class="ico">🧪</div><h3>دموی تعاملی</h3><p>پنج پیشنهاد هر پروتکل و جدول جامع ۶۳ مدل با فیلتر.</p></a>
-<a class="linkcard" href="outputs/report_fa.html"><div class="ico">📄</div><h3>گزارش نهایی فارسی</h3><p>نسخه HTML مستقل با همه شکل‌ها و جدول‌ها.</p></a>
-<a class="linkcard" href="outputs/report_fa.pdf"><div class="ico">🖨️</div><h3>گزارش PDF</h3><p>نسخه چاپی و تحویلی گزارش.</p></a>
-<a class="linkcard" href="outputs/project.ipynb"><div class="ico">📓</div><h3>دفترچه قابل اجرا</h3><p>گام‌های واقعی تحلیل و آموزش با خروجی اجراشده (Jupyter).</p></a>
-<a class="linkcard" href="https://github.com/ITMAhDIK/movielens_project/blob/main/presentation/SPEAKER_NOTES.md"><div class="ico">🗒️</div><h3>یادداشت ارائه‌دهنده</h3><p>متن هر اسلاید و پرسش‌های احتمالی استاد با جواب مستند.</p></a>
-</div>
-</section>
-
-
-<section class="block" id="team">
-<h2>گروه پروژه</h2>
-<p class="sub">پروژه سوم درس داده‌کاوی</p>
-<div class="team">
-<article class="member"><div class="avatar" aria-hidden="true">ف</div><h3>فاطمه افشار</h3><p>عضو گروه پروژه</p></article>
-<article class="member"><div class="avatar" aria-hidden="true" style="background:linear-gradient(135deg,var(--teal),#38bdf8)">م</div><h3>مهدی کریمی</h3><p>عضو گروه پروژه</p></article>
-</div>
-</section>
-
-<section class="block">
-<div class="honest">
-<h3>محدودیت‌هایی که خودمان اول می‌گوییم</h3>
-<ul>
-<li><b>متن فقط عنوان فیلم است</b>، نه خلاصه داستان؛ اثرش کوچک و در رگرسیون معنادار، در طبقه‌بندی خنثی بود.</li>
-<li><b>پروتکل global حدود <span class="num">89.95%</span> شروع سرد است</b>؛ برای همین پروتکل warm هم کنارش گزارش شده.</li>
-<li><b>آزمون در نسخه اول دیده شده</b>؛ نتایج اکتشافی‌اند و ادعای آزمون دست‌نخورده ندارند.</li>
-</ul>
-</div>
-</section>
+<body>
+<main>
+<h1>آزمایشگاه هوشمندی خرده‌فروشی</h1>
+<p>در حال انتقال به داشبورد پروژه بر پایهٔ دیتاست UCI Online Retail II…</p>
+<p><a id="target" href="site/">ورود به داشبورد</a></p>
 </main>
-
-<footer><div class="wrap">
-<span>گروه: فاطمه افشار و مهدی کریمی — پروژه سوم درس داده‌کاوی</span>
-<span>داده: MovieLens 100K (GroupLens)؛ از داده مصنوعی استفاده نشده است.</span>
-</div></footer>
-<script src="assets/site.js" defer></script>
+<script>
+(function(){
+  var destination = new URL("site/", window.location.href);
+  destination.search = window.location.search;
+  destination.hash = window.location.hash;
+  document.getElementById("target").href = destination.href;
+  window.location.replace(destination.href);
+})();
+</script>
 </body>
 </html>
