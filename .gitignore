@@ -3,3 +3,6 @@ __pycache__/
 data/raw/
 *.zip
 outputs/notebook_run/
+# Yelp Open Dataset is licensed for local academic use only; never commit it.
+data/private/
+data/raw/yelp/
