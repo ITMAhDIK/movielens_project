@@ -1,0 +1,24 @@
+name: Online Retail II tests
+
+on:
+  push:
+    branches:
+      - feat/online-retail-ii
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: retail/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r retail/requirements.txt
+      - name: Run unit tests
+        run: python -m pytest retail/tests -q
