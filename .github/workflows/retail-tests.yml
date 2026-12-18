@@ -3,6 +3,7 @@ name: Retail Intelligence — CI & GitHub Pages
 on:
   push:
     branches:
+      - main
       - feat/online-retail-ii
   pull_request:
     branches:
@@ -57,18 +58,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Configure GitHub Pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/online-retail-ii'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/online-retail-ii'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/online-retail-ii'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
-      name: github-pages-online-retail
+      name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
