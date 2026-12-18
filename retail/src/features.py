@@ -22,7 +22,7 @@ def build_customer_rfm(
         raise ValueError("as_of must be on or after every transaction in sales.")
 
     grouped = sales.groupby("Customer ID", dropna=True).agg(
-        LastPurchase=("InvoiceDate", "max),
+        LastPurchase=("InvoiceDate", "max"),
         Frequency=("Invoice", "nunique"),
         Monetary=("Revenue", "sum"),
         TotalQuantity=("Quantity", "sum"),
