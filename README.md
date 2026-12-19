@@ -1,96 +1,72 @@
-# Retail Intelligence Lab — Online Retail II
+# آزمایشگاه هوشمندی خرده‌فروشی — پروژه داده‌کاوی Online Retail II
 
-An end-to-end data-mining project built on the **UCI Online Retail II** dataset. The repository includes reproducible data preparation, exploratory analysis, customer segmentation, temporal prediction, market-basket analysis, product recommendations, automated tests, and a public-facing dashboard.
+پروژه دانشگاهی داده‌کاوی با تحلیل اکتشافی، بخش‌بندی مشتریان، پیش‌بینی خرید مجدد و ارزش آینده، تحلیل سبد خرید، پیشنهاد محصولات و نمره اضافه مبتنی بر متن شرح محصولات.
 
-## Live project
+> **قانون منبع داده:** تمام پروژه، از EDA تا نمره اضافه، فقط از دیتاست رسمی **UCI Online Retail II** استفاده می‌کند. هیچ داده MovieLens، دیتاست جایگزین یا متن بیرونی وارد تحلیل نشده است.
 
-The GitHub Pages site is deployed from the repository's `main` branch through GitHub Actions:
+## سایت و مخزن
+- داشبورد: https://itmahdik.github.io/movielens_project/
+- مخزن: https://github.com/ITMAhDIK/movielens_project
+- شاخه توسعه: `feat/online-retail-ii`
 
-**https://itmahdik.github.io/movielens_project/**
+## منبع داده
+- [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- DOI: [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D)
+- سازنده: Daqing Chen
+- مجوز اعلام‌شده: CC BY 4.0
+- 1,067,371 ردیف تراکنش، هشت ویژگی و بازه 1 دسامبر 2009 تا 9 دسامبر 2011.
+- فایل اصلی: `online_retail_II.xlsx` با دو کاربرگ سالانه. در CI مستقیماً از UCI دریافت می‌شود.
 
-The deployment workflow runs the complete pipeline, builds the dashboard data, uploads a Pages artifact, and publishes it. Pull requests targeting `main` run the analysis and tests but do not deploy.
-
-## Research scope
-
-| Workstream | Method | Evaluation / output |
+## محتوای علمی
+| بخش | روش | خروجی |
 |---|---|---|
-| Data audit & EDA | Pandas, descriptive statistics | Quality audit, monthly sales, geography, products |
-| Customer segmentation | RFM + StandardScaler + K-Means | Silhouette comparison, segment profiles |
-| Repeat-purchase prediction | Random Forest classifier | Strict temporal holdout, F1, precision, recall, ROC AUC |
-| Future revenue prediction | Random Forest regressor | Temporal holdout, MAE, RMSE, R², baseline MAE |
-| Market basket analysis | FP-Growth + association rules | Support, confidence, lift |
-| Product recommendations | Invoice-level item co-purchase | Top related products per SKU |
-| Frontend | HTML, CSS, JavaScript, Chart.js | Responsive interactive GitHub Pages dashboard |
+| ممیزی و EDA | Pandas، آمار توصیفی و نمودار | داده مفقود، تکراری، لغو/مرجوعی، ماه، کشور، محصول و مشتری |
+| بخش‌بندی مشتری | RFM + K-Means | پروفایل خوشه‌ها و امتیاز سیلوئت |
+| پیش‌بینی خرید مجدد | Random Forest با cutoff زمانی | F1، Precision، Recall، ROC AUC و baseline |
+| پیش‌بینی ارزش آینده | Random Forest Regression | MAE، RMSE، R² و baseline |
+| تحلیل سبد خرید | FP-Growth و association rules | Support، Confidence و Lift |
+| پیشنهاد محصول | هم‌خریدی در سطح فاکتور | محصولات مرتبط بر اساس خرید مشترک |
+| **نمره اضافه متن** | **TF-IDF روی Description، TruncatedSVD، خوشه‌بندی و cosine similarity** | **خوشه محصولات و پیشنهاد محتوایی مشابه** |
 
-## Dataset
+## سیاست‌های مهم
+- داده خام بدون تغییر حفظ می‌شود.
+- فاکتورهای لغوشده و تعدادهای منفی از ممیزی حذف نمی‌شوند.
+- فروش مثبت برای تحلیل درآمد شامل تاریخ معتبر، تعداد مثبت، قیمت مثبت و فاکتور غیرلغوشده است.
+- شناسه مشتری مفقود در تحلیل تراکنش و محصول می‌ماند اما وارد مدل مشتری نمی‌شود.
+- درآمد Quantity × Price بر حسب GBP و ناخالص فروش مثبت است؛ مرجوعی‌ها به خرید اولیه تطبیق داده نشده‌اند.
+- هم‌خریدی و شباهت متن رابطه علّی را اثبات نمی‌کنند.
+- ارزیابی آینده‌نگر باید بر اساس زمان باشد، نه split تصادفی.
 
-- **Source:** [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
-- **DOI:** [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D)
-- **Citation:** Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository.
-- **License:** UCI lists CC BY 4.0. Preserve attribution when redistributing or presenting derived results.
-
-The preparation script downloads the official workbook when it is not already present. Raw input is kept under `data/raw/`; generated outputs are kept under `retail/outputs/`. Neither is intended to be manually edited.
-
-## Run locally (Windows PowerShell)
-
-Python 3.11 is used in CI.
-
+## ساخت محلی در Windows
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r retail/requirements.txt
-
 python retail/scripts/prepare_data.py
 python -m pytest retail/tests -q
-python retail/scripts/run_audit.py
-python retail/scripts/run_eda.py
 python retail/scripts/run_full_pipeline.py
-```
-
-The complete dashboard data is generated at `site/data/dashboard.json`. To preview the static site locally, serve the `site/` directory with any static HTTP server, for example:
-
-```powershell
 python -m http.server 8000 --directory site
 ```
+سپس `http://localhost:8000` را باز کنید.
 
-Then open `http://localhost:8000`.
-
-## Repository map
-
+## ساختار
 ```text
 retail/
-  scripts/       dataset preparation, audit, EDA, full pipeline
-  src/           data views, RFM features, EDA, modeling
-  tests/         unit tests for data, features, EDA and models
-  outputs/       generated local analysis artifacts (gitignored)
+  scripts/       دریافت داده، ممیزی، EDA و اجرای کامل
+  src/           پاک‌سازی، ویژگی‌ها، EDA و مدل‌ها
+  tests/         آزمون‌های واحد
+  outputs/       خروجی‌های تولیدشده و گزارش فارسی
 site/
-  index.html     dashboard application
-  assets/        responsive styling, charts and favicon
-  data/          generated dashboard JSON (CI build output)
-.github/
-  workflows/     test, analysis, artifact and Pages deployment
+  index.html     داشبورد فارسی RTL
+  assets/        CSS، JavaScript و favicon
+  data/          JSON داشبورد تولیدشده توسط CI
+presentation/    اسلاید و یادداشت ارائه
+.github/workflows/retail-tests.yml
 ```
 
-## Methodology and safeguards
+## CI و انتشار
+Push روی شاخه توسعه، دانلود دیتاست رسمی، آزمون‌ها و اجرای کامل pipeline را انجام می‌دهد و خروجی‌ها را به‌صورت artifact ذخیره می‌کند. انتشار GitHub Pages از شاخه اصلی انجام می‌شود و تنها پس از عبور از اعتبارسنجی باید نسخه نهایی به آن منتقل شود.
 
-- Raw cancellation and return rows are retained in the audit layer.
-- Positive-sales summaries exclude cancellation invoices, non-positive quantities/prices and invalid timestamps.
-- Rows without a Customer ID remain eligible for transaction-level product and country summaries, but not customer-level models.
-- Duplicate rows are reported, not silently deleted.
-- Revenue is Quantity × Price in GBP. It is gross positive-line revenue until returns are matched to original purchases; it is not net accounting revenue.
-- Predictive features use only transactions before the observation cutoff. Future labels use the subsequent 90-day horizon. Training cutoffs are separated from the final test cutoff by the label horizon.
-- Customer/product identifiers are categorical keys, not ordinal quantities.
-- Co-purchase rules and recommendations are associative, not causal.
-- Segment names are heuristic summaries of cluster profiles, not verified customer personas.
-
-## CI and deployment
-
-- Pushes to `feat/online-retail-ii` run the complete analysis and tests, without deploying.
-- Pull requests targeting `main` run the complete analysis and tests.
-- A push to `main` runs the same validation pipeline, builds the Pages artifact, and deploys the dashboard using the standard `github-pages` environment.
-- Generated analysis artifacts are retained by GitHub Actions for inspection.
-
-## Project status
-
-The analysis and dashboard pipeline are implemented. The GitHub Actions workflow is configured to publish from `main`, because this repository's GitHub Pages deployment policy permits deployments from that branch.
+## ارجاع
+Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
