@@ -11,6 +11,7 @@ DATASET_URL = "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zi
 DEFAULT_DEST = Path("data/raw/online_retail_ii")
 ARCHIVE_NAME = "online_retail_ii.zip"
 EXPECTED_WORKBOOK = "online_retail_II.xlsx"
+EXPECTED_SHA256 = "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
 
 
 def sha256_file(path: Path) -> str:
@@ -26,8 +27,12 @@ def download_dataset(destination: Path, url: str = DATASET_URL) -> Path:
     archive_path = destination / ARCHIVE_NAME
     workbook_path = destination / EXPECTED_WORKBOOK
     if workbook_path.exists() and workbook_path.stat().st_size > 1_000_000:
-        print(f"Dataset already exists: {workbook_path}")
-        return workbook_path
+        digest = sha256_file(workbook_path)
+        if digest == EXPECTED_SHA256:
+            print(f"Verified official dataset: {workbook_path}")
+            return workbook_path
+        print("Existing workbook checksum differs from the pinned UCI snapshot; downloading a fresh copy.")
+        workbook_path.unlink()
 
     temporary_path = archive_path.with_suffix(".zip.part")
     request = urllib.request.Request(
@@ -58,8 +63,12 @@ def download_dataset(destination: Path, url: str = DATASET_URL) -> Path:
         temporary_path.unlink(missing_ok=True)
 
     archive_path.unlink(missing_ok=True)
-    print(f"Downloaded workbook: {workbook_path}")
-    print(f"SHA-256: {sha256_file(workbook_path)}")
+    digest = sha256_file(workbook_path)
+    if digest != EXPECTED_SHA256:
+        workbook_path.unlink(missing_ok=True)
+        raise ValueError(f"UCI workbook checksum mismatch: {digest}")
+    print(f"Downloaded and verified workbook: {workbook_path}")
+    print(f"SHA-256: {digest}")
     return workbook_path
 
 
