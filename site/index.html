@@ -2,88 +2,86 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="پروژه سوم داده‌کاوی با MovieLens 100K؛ خوشه‌بندی، طبقه‌بندی، رگرسیون، سیستم پیشنهاددهنده و تحلیل ویژگی‌های متنی TF-IDF.">
-<title>MovieLens | آزمایشگاه داده‌کاوی</title>
+<meta name="theme-color" content="#101827">
+<meta name="description" content="داشبورد هوشمندی خرده‌فروشی بر پایه داده‌های Online Retail II؛ تحلیل مشتریان، پیش‌بینی خرید مجدد، برآورد درآمد و تحلیل سبد خرید.">
+<title>آزمایشگاه هوشمندی خرده‌فروشی | تحلیل داده</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<style>
-:root{--bg:#08111f;--panel:#111f32;--panel2:#172941;--line:#29415e;--text:#eef4fb;--muted:#a4b4c7;--mint:#78e0c3;--violet:#9b8cff;--amber:#f2bd78;--red:#ff8c9b}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#253b64 0,transparent 42%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(16px,4vw,60px);background:#08111fee;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-.brand{font-weight:900;white-space:nowrap}.brand span{color:var(--mint)}nav{display:flex;gap:7px;overflow:auto}nav a{white-space:nowrap;color:#cbd7e5;padding:6px 10px;border:1px solid transparent;border-radius:9px;font-size:12px}nav a:hover{border-color:var(--line);background:var(--panel2);text-decoration:none}
-main{max-width:1180px;margin:auto;padding:28px 20px 70px}.hero{padding:42px 8px 34px}.eyebrow,.kicker{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.3px}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.35;margin:10px 0}.hero p{color:var(--muted);max-width:820px;font-size:16px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{display:inline-block;padding:9px 15px;border-radius:11px;background:var(--mint);color:#082019;font-weight:800;font-size:13px}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.section{background:linear-gradient(145deg,#14243a,#0e1a2c);border:1px solid var(--line);border-radius:18px;padding:20px}.stat strong{display:block;font:800 28px Arial;color:var(--mint);direction:ltr;text-align:right}.stat small{color:var(--muted);font-size:12px}
-.section{margin:18px 0;scroll-margin-top:90px}.section h2{font-size:clamp(22px,3vw,32px);margin:5px 0 14px}.section p,.section li{color:#c6d3e2}.section ul{padding-right:22px}.section li{margin:7px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.callout{border-right:3px solid var(--violet);background:#1b2b43;border-radius:12px;padding:13px 16px;color:#dce6f2;margin:14px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:10px;border-bottom:1px solid #2a405a}th{color:var(--mint)}td{color:#cbd7e5}.table-wrap{overflow:auto}
-.barlist{display:grid;gap:12px;margin:18px 0}.barrow{display:grid;grid-template-columns:190px 1fr 80px;gap:12px;align-items:center;font-size:13px}.track{height:12px;background:#273a53;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--mint));border-radius:99px}.value{font:12px Arial;direction:ltr;text-align:left;color:var(--mint)}
-.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:5px 10px;background:#1d304a;border:1px solid var(--line);border-radius:99px;color:#d7e4f2;font-size:12px}
-footer{padding:28px 8px;color:#8093aa;font-size:12px;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:800px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.barrow{grid-template-columns:115px 1fr 62px;font-size:11px}}
-@media(max-width:430px){main{padding-inline:13px}.grid{gap:8px}.card,.section{padding:15px}.stat strong{font-size:22px}}
-</style></head>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
 <body>
-<header><div class="brand"><span>MovieLens</span> · آزمایشگاه داده‌کاوی</div><nav>
-<a href="#overview">معرفی</a><a href="#data">داده</a><a href="#clustering">خوشه‌بندی</a><a href="#classification">طبقه‌بندی</a><a href="#regression">رگرسیون</a><a href="#recommendations">پیشنهاددهنده</a><a href="#text-analysis">نمره اضافه متن</a>
-</nav></header>
-<main>
-<section class="hero" id="overview"><div class="eyebrow">پروژه سوم درس داده‌کاوی · MovieLens 100K</div>
-<h1>از امتیاز فیلم‌ها تا<br><span style="color:var(--mint)">کشف الگو و پیشنهاد هوشمند</span></h1>
-<p>تحلیل یک مجموعه‌داده واقعی شامل امتیاز کاربران به فیلم‌ها؛ از آماده‌سازی و خوشه‌بندی تا طبقه‌بندی محبوبیت، پیش‌بینی امتیاز و ارزیابی سیستم پیشنهاددهنده. این نسخه علاوه بر بخش‌های اصلی، آزمایش ویژگی‌های متنی و مقایسه مدل‌های دارای متن و بدون متن را نیز ارائه می‌کند.</p>
-<div class="actions"><a class="btn" href="#text-analysis">مشاهده نمره اضافه متنی</a><a class="btn alt" href="https://raw.githubusercontent.com/ITMAhDIK/movielens_project/main/outputs/report_fa.html">گزارش HTML کامل</a><a class="btn alt" href="https://github.com/ITMAhDIK/movielens_project/blob/main/outputs/report_fa.pdf">گزارش PDF</a><a class="btn alt" href="https://github.com/ITMAhDIK/movielens_project/blob/main/outputs/project.ipynb">دفترچه اجرایی Jupyter</a></div>
-</section>
-<div class="grid">
-<article class="card stat"><strong>100,000</strong><small>امتیاز ثبت‌شده</small></article>
-<article class="card stat"><strong>943</strong><small>کاربر</small></article>
-<article class="card stat"><strong>1,682</strong><small>فیلم</small></article>
-<article class="card stat"><strong>6.30%</strong><small>تراکم ماتریس امتیاز</small></article>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#overview" aria-label="آزمایشگاه هوشمندی خرده‌فروشی"><span class="brand-mark"><i></i><i></i><i></i></span><span><b>RETAIL</b><small>آزمایشگاه هوشمندی</small></span></a>
+<div class="side-label">فضای کاری</div>
+<nav aria-label="ناوبری اصلی">
+<a class="nav-link active" href="#overview" data-view="overview">◫ &nbsp; نمای کلی</a>
+<a class="nav-link" href="#customers" data-view="customers">◎ &nbsp; بخش‌بندی مشتریان</a>
+<a class="nav-link" href="#prediction" data-view="prediction">⌁ &nbsp; مدل‌های پیش‌بینی</a>
+<a class="nav-link" href="#basket" data-view="basket">⌘ &nbsp; تحلیل سبد خرید</a>
+<a class="nav-link" href="#recommendations" data-view="recommendations">✳ &nbsp; پیشنهاد محصولات</a>
+<a class="nav-link" href="#text-analysis" data-view="text-analysis">Aa &nbsp; نمره اضافه متن</a>
+<a class="nav-link" href="#methodology" data-view="methodology">≋ &nbsp; روش‌شناسی</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="source-card"><span class="live-dot"></span><div><b>اتصال به مجموعه‌داده</b><small>مخزن UCI · Online Retail II</small></div></div>
+<a class="github-link" href="https://github.com/ITMAhDIK/movielens_project/tree/feat/online-retail-ii" target="_blank" rel="noopener">↗ مشاهده کد منبع در گیت‌هاب</a>
+<small class="side-foot">پروژه داده‌کاوی · ۲۰۲۶</small>
 </div>
-<section class="section" id="data"><div class="kicker">01 · DATASET & PREPARATION</div><h2>شناخت و آماده‌سازی داده</h2>
-<p>داده MovieLens 100K شامل ۱۰۰ هزار امتیاز در بازه ۱ تا ۵، اطلاعات ۹۴۳ کاربر و ویژگی‌های ۱۶۸۲ فیلم است. ماتریس کاربر–فیلم تنک است؛ بنابراین ارزیابی زمانی و کنترل نشت اطلاعات در طراحی آزمایش اهمیت دارد.</p>
-<div class="table-wrap"><table><thead><tr><th>فایل</th><th>واحد مشاهده</th><th>ویژگی‌های مهم</th><th>کاربرد</th></tr></thead><tbody>
-<tr><td>u.data</td><td>کاربر–فیلم</td><td>شناسه کاربر، شناسه فیلم، امتیاز، زمان</td><td>هدف و تاریخچه تعامل</td></tr>
-<tr><td>u.item</td><td>فیلم</td><td>عنوان، تاریخ انتشار، ۱۹ ژانر</td><td>ویژگی ساختاری و متن عنوان</td></tr>
-<tr><td>u.user</td><td>کاربر</td><td>سن، جنسیت، شغل</td><td>ویژگی‌های جمعیت‌شناختی</td></tr></tbody></table></div>
-<div class="callout">نکته مهم درباره دامنه متن: MovieLens 100K خلاصه داستان یا نقد فیلم ندارد. در این پروژه فقط عنوان فیلم به‌عنوان متن کوتاه موجود در کاتالوگ استفاده شده است؛ بنابراین ادعای استفاده از synopsis یا review نداریم.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">پروژه‌ها <i>/</i> <b>داده‌های خرده‌فروشی آنلاین ۲</b></div><div class="top-actions"><span class="status-pill"><span class="live-dot"></span> محیط تحلیل داده</span><a class="top-github" href="report_fa.md">گزارش فارسی ↗</a><a class="top-github" href="presentation.html">اسلایدها ↗</a><a class="top-github" href="https://github.com/ITMAhDIK/movielens_project" target="_blank" rel="noopener">گیت‌هاب ↗</a></div></header>
+<section class="view active" id="view-overview">
+<div class="hero"><div class="hero-copy"><div class="eyebrow">— داده‌کاوی / مطالعه موردی ۰۱</div><h1>از تراکنش‌ها<br>تا <em>هوشمندی.</em></h1><p>رفتار مشتریان را بررسی می‌کنیم، ارزش آینده را پیش‌بینی می‌کنیم و الگوهای ارتباط میان محصولات را در یک مجموعه‌داده دوساله کشف می‌کنیم.</p><div class="hero-meta">۱ دسامبر ۲۰۰۹ <b>•</b> ۹ دسامبر ۲۰۱۱ <b>•</b> دو سال داده تراکنشی</div></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orb-core">R</div><span class="orb-label la">مشتریان <b id="hero-customers">—</b></span><span class="orb-label lb">محصولات <b id="hero-products">—</b></span><span class="orb-label lc">فاکتورها <b id="hero-invoices">—</b></span></div></div>
+<div class="section-head"><div><div class="eyebrow">۰۱ / نمای کلی داده‌ها</div><h2>اعداد و ابعاد کسب‌وکار</h2></div><span class="updated" id="updated-at">در انتظار دریافت داده‌های تحلیل</span></div>
+<div class="metric-grid">
+<article class="metric-card"><div class="metric-top">تعداد ردیف‌های تراکنش</div><strong id="metric-rows">—</strong><small>شامل دو کاربرگ سالانه</small></article>
+<article class="metric-card"><div class="metric-top">مشتریان منحصربه‌فرد</div><strong id="metric-customers">—</strong><small>شناسه‌های مشتریِ ثبت‌شده</small></article>
+<article class="metric-card"><div class="metric-top">فاکتورهای منحصربه‌فرد</div><strong id="metric-invoices">—</strong><small>شامل فاکتورهای لغوشده</small></article>
+<article class="metric-card"><div class="metric-top">ارزش ناخالص فروش</div><strong id="metric-revenue">—</strong><small>ردیف‌های فروش مثبت · پوند</small></article>
+</div>
+<div class="content-grid">
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">روند درآمد</span><h3>عملکرد ماهانه فروش</h3></div><span class="unit-tag">پوند / ماه</span></div><div class="chart-wrap"><canvas id="revenue-chart"></canvas></div></article>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">پراکندگی جغرافیایی</span><h3>بازارهای پیشرو</h3></div><span class="unit-tag">۱۰ کشور برتر</span></div><div class="chart-wrap tall"><canvas id="country-chart"></canvas></div></article>
+</div>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">ترکیب محصولات</span><h3>پرفروش‌ترین محصولات بر اساس درآمد</h3></div><span class="unit-tag">۱۰ کد کالای برتر</span></div><div class="table-scroll"><table><thead><tr><th>کد کالا</th><th>شرح محصول</th><th>تعداد فروش</th><th>درآمد</th></tr></thead><tbody id="top-products-body"><tr><td colspan="4" class="empty">در انتظار خروجی تحلیل…</td></tr></tbody></table></div></article>
 </section>
-<section class="section" id="clustering"><div class="kicker">02 · CLUSTERING</div><h2>خوشه‌بندی کاربران و فیلم‌ها</h2><p>برای کاربران، ویژگی‌های جمعیت‌شناختی و الگوی امتیازدهی به ژانرها ساخته شده است. برای فیلم‌ها، ژانر، سال و آمار تاریخچه امتیازدهی استفاده شده و یک مسیر مجزا، مؤلفه‌های TF-IDF عنوان را نیز به بردار فیلم اضافه می‌کند.</p>
-<div class="table-wrap"><table><thead><tr><th>گروه</th><th>تعداد خوشه منتخب</th><th>Silhouette</th><th>تفسیر</th></tr></thead><tbody>
-<tr><td>کاربران</td><td>3</td><td>0.1333</td><td>بخش‌بندی الگوهای کاربران</td></tr><tr><td>فیلم‌ها (بدون متن)</td><td>3</td><td>0.2107</td><td>ساختار بر پایه ژانر، سال و تاریخچه</td></tr><tr><td>فیلم‌ها (با متن عنوان)</td><td>3</td><td>0.1541</td><td>افزودن سیگنال واژگانی عنوان</td></tr></tbody></table></div>
-<div class="callout">خوشه‌بندی متنی به‌صورت آزمایشی جداگانه گزارش شده است؛ کاهش Silhouette نسبت به خوشه‌بندی بدون متن نشان می‌دهد افزودن متن لزوماً جداسازی خوشه‌ها را بهتر نمی‌کند.</div></section>
-<section class="section" id="classification"><div class="kicker">03 · CLASSIFICATION</div><h2>طبقه‌بندی محبوبیت فیلم</h2><p>مسئله به پیش‌بینی محبوبیت فیلم صورت‌بندی شده است. دو الگوریتم Logistic Regression و Random Forest با معیارهای Accuracy، Precision، Recall و F1 ارزیابی شده‌اند.</p>
-<div class="table-wrap"><table><thead><tr><th>مدل</th><th>ویژگی‌ها</th><th>Accuracy آزمون</th><th>F1-macro آزمون</th></tr></thead><tbody>
-<tr><td>Logistic Regression</td><td>خوشه + مخاطب</td><td>0.7985</td><td>0.7976</td></tr><tr><td>Logistic Regression</td><td>خوشه + متن عنوان</td><td>0.7909</td><td>0.7899</td></tr><tr><td>Random Forest</td><td>خوشه + مخاطب</td><td>0.7896</td><td>0.7884</td></tr><tr><td>Random Forest</td><td>خوشه + متن عنوان</td><td>0.7909</td><td>0.7897</td></tr></tbody></table></div>
-<p>در این آزمایش، افزودن مؤلفه‌های عنوان به طبقه‌بندی بهبود قطعی ایجاد نکرده است؛ بازه bootstrap اختلاف F1-macro در هر دو خانواده شامل صفر است.</p></section>
-<section class="section" id="regression"><div class="kicker">04 · REGRESSION</div><h2>پیش‌بینی امتیاز کاربران به فیلم‌ها</h2><p>دو خانواده Ridge و HistGradientBoosting برای پیش‌بینی امتیاز پیوسته بررسی شده‌اند. معیارهای اصلی RMSE و MAE هستند و مقادیر کمتر بهترند.</p>
-<div class="table-wrap"><table><thead><tr><th>مدل</th><th>ویژگی‌ها</th><th>RMSE</th><th>MAE</th></tr></thead><tbody>
-<tr><td>Ridge</td><td>خوشه، بدون متن</td><td>1.0518</td><td>0.8548</td></tr><tr><td>Ridge</td><td>خوشه + متن</td><td>1.0515</td><td>0.8543</td></tr><tr><td>HistGradientBoosting</td><td>خوشه، بدون متن</td><td>1.0497</td><td>0.8492</td></tr><tr><td>HistGradientBoosting</td><td>خوشه + متن</td><td>1.0419</td><td>0.8433</td></tr></tbody></table></div>
-<div class="callout">بهترین نتیجه رگرسیون در این مقایسه با HistGradientBoosting و ویژگی‌های متنی به دست آمده است. RMSE از 1.0497 به 1.0419 رسیده؛ یعنی 0.0078 کاهش خطا.</div></section>
-<section class="section" id="recommendations"><div class="kicker">05 · RECOMMENDER SYSTEM</div><h2>سیستم پیشنهاددهنده و رتبه‌بندی</h2><p>روش‌های مبتنی بر میانگین، محبوبیت، Bias، فیلترینگ اشتراکی آیتم‌محور و تجزیه ماتریس ALS ارزیابی شده‌اند. کیفیت پیش‌بینی امتیاز با RMSE/MAE و کیفیت رتبه‌بندی با Precision@K و Recall@K بررسی شده است.</p>
-<div class="table-wrap"><table><thead><tr><th>روش</th><th>RMSE</th><th>Recall@5</th></tr></thead><tbody>
-<tr><td>GlobalMean</td><td>1.1292</td><td>0.0088</td></tr><tr><td>ItemMean</td><td>1.0351</td><td>0.0340</td></tr><tr><td>MostPopular</td><td>1.0351</td><td>0.0382</td></tr><tr><td>ItemCF k=40</td><td>1.0465</td><td>0.0204</td></tr><tr><td>ALS rank=16, reg=10</td><td>1.0426</td><td>0.0243</td></tr></tbody></table></div>
-<div class="callout">برای هر کاربر نمونه، پنج فیلم پیشنهادی در خروجی‌های پروژه تولید شده‌اند. جزئیات فهرست‌ها، روش ارزیابی و محدودیت پروتکل‌ها در گزارش کامل آمده است.</div></section>
-<section class="section" id="text-analysis"><div class="kicker">BONUS · TEXT FEATURES · UP TO +10</div><h2>نمره اضافه: استخراج و استفاده از ویژگی‌های متنی</h2>
-<p>ویژگی متنی از عنوان فیلم استخراج شده و در سه مسیر تحلیلی به کار رفته است: خوشه‌بندی فیلم‌ها، طبقه‌بندی محبوبیت و رگرسیون امتیاز. هدف، مقایسه منصفانه نسخه دارای متن با نسخه پایه بدون متن است.</p>
-<div class="two"><article class="card"><h3>پیش‌پردازش متن</h3><ul><li>حذف سال چهاررقمی داخل پرانتز از عنوان</li><li>تبدیل حروف به lowercase</li><li>نرمال‌سازی Unicode و حذف نشانه‌ها</li><li>حذف stopwordهای انگلیسی</li></ul></article>
-<article class="card"><h3>بازنمایی متن</h3><ul><li>TF-IDF با unigram و bigram</li><li>حداقل فراوانی واژه: ۲</li><li>وزن‌دهی sublinear TF</li><li>کاهش بُعد با Truncated SVD به ۱۶ مؤلفه</li></ul></article></div>
-<div class="pills"><span class="pill">واژگان TF-IDF: 548</span><span class="pill">مؤلفه SVD: 16</span><span class="pill">واریانس توضیح‌داده‌شده: 13.20%</span><span class="pill">Seed: 42</span></div>
-<h3>مقایسه خوشه‌بندی فیلم‌ها</h3><div class="barlist">
-<div class="barrow"><span>فیلم بدون متن</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">0.2107</span></div>
-<div class="barrow"><span>فیلم با متن عنوان</span><div class="track"><div class="fill" style="width:73.1%"></div></div><span class="value">0.1541</span></div></div>
-<p>در این داده، افزودن متن عنوان باعث افزایش Silhouette نشده است. این نتیجه نشان می‌دهد عنوان‌های کوتاه الزاماً اطلاعات کافی برای تفکیک بهتر همه فیلم‌ها ندارند.</p>
-<h3>اثر متن در طبقه‌بندی</h3><div class="table-wrap"><table><thead><tr><th>مدل</th><th>F1-macro بدون متن</th><th>F1-macro با متن</th><th>تغییر</th></tr></thead><tbody>
-<tr><td>Logistic Regression</td><td>0.7976</td><td>0.7899</td><td style="color:var(--red)">−0.0077</td></tr><tr><td>Random Forest</td><td>0.7884</td><td>0.7897</td><td style="color:var(--mint)">+0.0013</td></tr></tbody></table></div>
-<p>بازه bootstrap اختلاف F1-macro برای Logistic Regression برابر [−0.0186, 0.0026] و برای Random Forest برابر [−0.0092, 0.0127] است؛ هر دو بازه شامل صفرند. بنابراین تغییرها از نظر این ارزیابی، برتری قطعی نشان نمی‌دهند.</p>
-<h3>اثر متن در رگرسیون</h3><div class="table-wrap"><table><thead><tr><th>مدل</th><th>RMSE بدون متن</th><th>RMSE با متن</th><th>تغییر RMSE</th></tr></thead><tbody>
-<tr><td>Ridge</td><td>1.0518</td><td>1.0515</td><td>−0.0003</td></tr><tr><td>HistGradientBoosting</td><td>1.0497</td><td>1.0419</td><td style="color:var(--mint)">−0.0078</td></tr></tbody></table></div>
-<div class="callout">در HistGradientBoosting، اختلاف RMSE برابر −0.0078 و بازه اطمینان ۹۵٪ آن [−0.0140, −0.0032] است که صفر را شامل نمی‌شود. در این آزمایش، این تنها مقایسه متنی نظارت‌شده با شواهد روشن بهبود است.</div>
-<h3>روش استفاده در مدل‌ها</h3><ul><li>خوشه‌بندی: الحاق ۱۶ مؤلفه عنوان به ویژگی‌های ساختاری فیلم و اجرای K-Means.</li><li>طبقه‌بندی: افزودن همان مؤلفه‌ها به ویژگی‌های فیلم، مخاطب و خوشه‌ها.</li><li>رگرسیون: افزودن مؤلفه‌ها به ویژگی‌های فیلم، کاربر و خوشه‌ها.</li><li>مقایسه ablation: ویژگی‌های قبلی و پارامترهای مدل ثابت نگه داشته شده‌اند و فقط بلوک متن اضافه شده است.</li></ul>
-<div class="callout"><strong>محدودیت علمی:</strong> مجموعه MovieLens 100K شامل خلاصه داستان، نقد یا توضیحات بلند نیست؛ آزمایش فقط بر عنوان فیلم انجام شده است. همچنین آزمون داده در نسخه قبلی پروژه دیده شده بود؛ بنابراین نتایج بازبینی‌شده را نباید یک آزمون کاملاً دست‌نخورده معرفی کرد.</div>
-</section>
-<section class="section"><div class="kicker">REPRODUCIBILITY</div><h2>فایل‌ها و بازتولید نتایج</h2><div class="pills">
-<a class="pill" href="https://raw.githubusercontent.com/ITMAhDIK/movielens_project/main/outputs/report_fa.html">گزارش HTML فارسی</a><a class="pill" href="https://github.com/ITMAhDIK/movielens_project/blob/main/outputs/report_fa.md">گزارش Markdown</a><a class="pill" href="https://github.com/ITMAhDIK/movielens_project/blob/main/outputs/project.ipynb">Notebook اجرایی</a><a class="pill" href="https://github.com/ITMAhDIK/movielens_project/tree/main/src">کد منبع</a><a class="pill" href="https://github.com/ITMAhDIK/movielens_project/tree/main/outputs/metrics">خروجی معیارها</a>
-</div><p>اعداد این صفحه از فایل‌های گزارش و خروجی‌های ثبت‌شده در مخزن استخراج شده‌اند. برای بررسی دقیق روش‌شناسی، بازه‌های عدم‌قطعیت و محدودیت‌های ارزیابی، گزارش کامل را مطالعه کنید.</p></section>
-<footer>پروژه سوم درس داده‌کاوی · MovieLens 100K · تحلیل، خوشه‌بندی، طبقه‌بندی، رگرسیون و سیستم پیشنهاددهنده<br>فونت Vazirmatn · طراحی واکنش‌گرا برای ارائه کلاسی</footer>
-</main></body></html>
+<section class="view" id="view-customers"><div class="page-heading"><div class="eyebrow">۰۲ / تحلیل مشتریان</div><h1>مشتریان خود را <em>بشناسید.</em></h1><p>بخش‌بندی بدون ناظر با استفاده از سه بُعد تازگی خرید، تعداد دفعات خرید و ارزش پولی مشتری (RFM).</p></div>
+<div class="metric-grid compact"><article class="metric-card"><div class="metric-top">تعداد خوشه‌های منتخب</div><strong id="cluster-k">—</strong><small>الگوریتم K-Means با راهنمایی امتیاز سیلوئت</small></article><article class="metric-card"><div class="metric-top">امتیاز سیلوئت</div><strong id="cluster-score">—</strong><small>میزان جدایی خوشه‌ها</small></article><article class="metric-card"><div class="metric-top">مشتریان تحلیل‌شده</div><strong id="cluster-count">—</strong><small>رکوردهای دارای ویژگی RFM</small></article></div>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">پروفایل خوشه‌ها</span><h3>نگاهی سریع به گروه‌های مشتریان</h3></div></div><div class="table-scroll"><table><thead><tr><th>گروه مشتری</th><th>تعداد مشتری</th><th>میانگین تازگی (روز)</th><th>میانگین دفعات خرید</th><th>میانگین ارزش پولی</th></tr></thead><tbody id="clusters-body"><tr><td colspan="5" class="empty">در انتظار اجرای بخش‌بندی…</td></tr></tbody></table></div></article>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">ترکیب بخش‌ها</span><h3>سهم هر گروه از مشتریان شناسایی‌شده</h3></div></div><div class="chart-wrap medium"><canvas id="cluster-chart"></canvas></div></article>
+<div class="note"><b>نکته تفسیری</b><span>نام‌گذاری خوشه‌ها توصیفی و مبتنی بر الگوهای داده است؛ این نام‌ها برچسب قطعی نوع مشتری نیستند. پیش از تصمیم‌گیری کسب‌وکار، پروفایل‌های عددی را نیز مقایسه کنید.</span></div></section>
+<section class="view" id="view-prediction"><div class="page-heading"><div class="eyebrow">۰۳ / تحلیل پیش‌بینانه</div><h1>حرکت بعدی را <em>پیش‌بینی کنید.</em></h1><p>ارزیابی خارج از بازه آموزش: ویژگی‌های تاریخی مشتری برای پیش‌بینی رفتار او در افق ۹۰ روزه بعدی استفاده می‌شوند.</p></div>
+<div class="content-grid"><article class="panel"><div class="panel-head"><div><span class="panel-kicker">طبقه‌بندی</span><h3>پیش‌بینی خرید مجدد</h3></div><span class="model-tag">جنگل تصادفی</span></div><div class="big-score" id="churn-f1">—</div><div class="score-caption">امتیاز F1 · خرید مجدد</div><div class="score-grid"><div><small>مساحت زیر منحنی ROC</small><b id="churn-auc">—</b></div><div><small>دقت مثبت (Precision)</small><b id="churn-precision">—</b></div><div><small>بازیابی (Recall)</small><b id="churn-recall">—</b></div><div><small>صحت کلی</small><b id="churn-accuracy">—</b></div></div><p class="muted small" id="classification-window">در انتظار ارزیابی زمانی…</p></article>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">رگرسیون</span><h3>درآمد آینده مشتری</h3></div><span class="model-tag">جنگل تصادفی</span></div><div class="big-score" id="revenue-mae">—</div><div class="score-caption">میانگین قدرمطلق خطا · پوند</div><div class="score-grid"><div><small>ریشه میانگین مربعات خطا</small><b id="revenue-rmse">—</b></div><div><small>ضریب تعیین R²</small><b id="revenue-r2">—</b></div><div><small>خطای مبنا (MAE)</small><b id="revenue-baseline">—</b></div><div><small>افق پیش‌بینی</small><b>۹۰ روز</b></div></div><p class="muted small" id="regression-window">در انتظار ارزیابی زمانی…</p></article></div>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">تفسیرپذیری مدل</span><h3>اثرگذارترین ویژگی‌های مشتری</h3></div></div><div class="chart-wrap medium"><canvas id="importance-chart"></canvas></div></article>
+<div class="note"><b>روش ارزیابی</b><span>داده‌های آموزش دست‌کم ۹۰ روز پیش از نقطه برش آزمون قرار دارند. معیارها روی یک بازه زمانیِ بعدی محاسبه شده‌اند، نه با تقسیم تصادفی ردیف‌ها.</span></div></section>
+<section class="view" id="view-basket"><div class="page-heading"><div class="eyebrow">۰۴ / تحلیل وابستگی</div><h1>کدام محصولات با هم <em>خریداری می‌شوند؟</em></h1><p>مجموعه‌اقلام پرتکرار و قواعد وابستگی، محصولاتی را آشکار می‌کنند که در یک فاکتور مشترک دیده می‌شوند.</p></div>
+<div class="metric-grid compact"><article class="metric-card"><div class="metric-top">فاکتورهای تحلیل‌شده</div><strong id="basket-count">—</strong><small>سبدهای دارای چند قلم کالا</small></article><article class="metric-card"><div class="metric-top">مجموعه‌اقلام پرتکرار</div><strong id="itemset-count">—</strong><small>الگوریتم FP-Growth</small></article><article class="metric-card"><div class="metric-top">قواعد نمایش‌داده‌شده</div><strong id="rule-count">—</strong><small>مرتب‌شده بر اساس معیار Lift</small></article></div>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">روابط کشف‌شده</span><h3>قواعد وابستگی میان محصولات</h3></div><span class="unit-tag">بیشترین Lift</span></div><div class="table-scroll"><table><thead><tr><th>اگر مشتری بخرد</th><th>احتمال خرید هم‌زمان</th><th>پشتیبانی</th><th>اطمینان</th><th>لیفت</th></tr></thead><tbody id="rules-body"><tr><td colspan="5" class="empty">در انتظار استخراج قواعد وابستگی…</td></tr></tbody></table></div></article>
+<div class="note"><b>تفسیر معیار Lift</b><span>مقدار Lift بزرگ‌تر از ۱ یعنی قلم نتیجه در کنار قلم مبدأ، بیشتر از حالتی که دو قلم مستقل باشند رخ می‌دهد. همبستگی به معنای رابطه علت و معلولی نیست.</span></div></section>
+<section class="view" id="view-recommendations"><div class="page-heading"><div class="eyebrow">۰۵ / کشف محصول</div><h1>پیشنهاد محصول با <em>زمینه و معنا.</em></h1><p>پیشنهادهای محصول‌به‌محصول را بر اساس خریدهای مشترک در فاکتورهای تاریخی بررسی کنید.</p></div>
+<article class="panel finder-panel"><label for="product-search">جست‌وجو در فهرست محصولات</label><input id="product-search" type="search" placeholder="جست‌وجو با کد کالا یا شرح محصول…" autocomplete="off"><div class="finder-hint" id="finder-hint">برای مشاهده پیشنهادهای خرید مشترک، محصولی را جست‌وجو کنید.</div></article>
+<div id="recommendation-results" class="recommendation-grid"><div class="empty-card">فهرست پیشنهادها پس از اجرای خط لوله تحلیل نمایش داده می‌شود.</div></div>
+<div class="note"><b>روش پیشنهاد</b><span>پیشنهادها بر اساس تعداد فاکتورهای مشترک با محصول انتخاب‌شده مرتب می‌شوند. این روش یک مبنای شفاف مبتنی بر خرید مشترک است و هنوز پیشنهاددهنده شخصی‌سازی‌شده محسوب نمی‌شود.</span></div></section>
+<section class="view" id="view-text-analysis"><div class="page-heading"><div class="eyebrow">۰۶ / نمره اضافه</div><h1>متن محصولات را <em>کاوش کنید.</em></h1><p>تحلیل متنی بر پایه ستون Description در خود Online Retail II؛ بدون استفاده از دیتاست یا متن بیرونی.</p></div>
+<div class="metric-grid compact"><article class="metric-card"><div class="metric-top">محصولات تحلیل‌شده</div><strong id="text-products">—</strong><small>شرح‌های یکتای محصولات</small></article><article class="metric-card"><div class="metric-top">واژگان TF-IDF</div><strong id="text-vocab">—</strong><small>unigram و bigram</small></article><article class="metric-card"><div class="metric-top">مؤلفه‌های SVD</div><strong id="text-svd">—</strong><small>نمایش کم‌بعد متن</small></article><article class="metric-card"><div class="metric-top">واریانس توضیح‌داده‌شده</div><strong id="text-variance">—</strong><small>جمع نسبت واریانس مؤلفه‌ها</small></article></div>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">خوشه‌بندی متنی</span><h3>پروفایل خوشه‌های محصولات</h3></div><span class="unit-tag">TF-IDF + SVD + K-Means</span></div><div class="table-scroll"><table><thead><tr><th>خوشه</th><th>تعداد محصول</th><th>میانگین تعداد فاکتور</th></tr></thead><tbody id="text-clusters-body"><tr><td colspan="3" class="empty">پس از اجرای pipeline نمایش داده می‌شود.</td></tr></tbody></table></div></article>
+<article class="panel"><div class="panel-head"><div><span class="panel-kicker">پیشنهاد محتوایی</span><h3>محصولات با شرح مشابه</h3></div><span class="unit-tag">شباهت کسینوسی متن</span></div><div class="table-scroll"><table><thead><tr><th>محصول مبنا</th><th>محصول مشابه</th><th>شباهت</th></tr></thead><tbody id="text-recommendations-body"><tr><td colspan="3" class="empty">پس از اجرای pipeline نمایش داده می‌شود.</td></tr></tbody></table></div></article>
+<div class="note"><b>تفسیر علمی</b><span>شباهت متنی فقط شباهت شرح کالاها را نشان می‌دهد؛ به معنی خرید مشترک، علاقه مشتری یا پیش‌بینی قطعی رفتار آینده نیست.</span></div></section>
+<section class="view" id="view-methodology"><div class="page-heading"><div class="eyebrow">۰۶ / یادداشت‌های پژوهش</div><h1>روش‌شناسی، نه <em>فرضیات.</em></h1><p>پردازش شفاف داده، اجرای بازتولیدپذیر و بیان صریح محدودیت‌ها.</p></div>
+<div class="method-grid">
+<article class="method-card"><span>۰۱</span><h3>منبع و دامنه داده</h3><p>مجموعه‌داده UCI Online Retail II شامل دو سال سوابق تراکنش یک خرده‌فروشی آنلاین مستقر در بریتانیاست.</p><a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener">صفحه مجموعه‌داده در UCI ↗</a></article>
+<article class="method-card"><span>۰۲</span><h3>سیاست پاک‌سازی</h3><p>فاکتورهای لغوشده، تعداد یا قیمت غیرمثبت و زمان‌های نامعتبر از نماهای فروش مثبت کنار گذاشته می‌شوند. شناسه‌های مفقود در خلاصه تراکنش‌ها باقی می‌مانند، اما وارد مدل‌های مشتری نمی‌شوند.</p></article>
+<article class="method-card"><span>۰۳</span><h3>تعریف درآمد</h3><p>درآمد برابر است با تعداد × قیمت بر حسب پوند. این مقدار درآمد ناخالص ردیف‌های فروش مثبت است و مرجوعی‌ها به خرید اولیه تطبیق داده نشده‌اند.</p></article>
+<article class="method-card"><span>۰۴</span><h3>اعتبارسنجی زمانی</h3><p>ویژگی‌ها فقط از تراکنش‌های پیش از نقطه برش ساخته می‌شوند. برچسب‌ها بازه ۹۰ روز بعد را پوشش می‌دهند و مبدأهای آموزش با افق برچسب از آزمون نهایی فاصله دارند.</p></article>
+<article class="method-card"><span>۰۵</span><h3>یادگیری بدون ناظر</h3><p>ویژگی‌های RFM در صورت نیاز تبدیل لگاریتمی و پیش از K-Means استانداردسازی می‌شوند. تعداد خوشه‌های نامزد با امتیاز سیلوئت مقایسه می‌شود.</p></article>
+<article class="method-card"><span>۰۶</span><h3>محدودیت‌ها</h3><p>شناسه مشتری در تعداد زیادی از ردیف‌های خام وجود ندارد. همراهی محصولات به معنای علیت نیست و معیارهای تاریخی مدل لزوماً به خرده‌فروشی امروز تعمیم‌پذیر نیستند.</p></article>
+</div>
+<article class="panel"><span class="panel-kicker">ارجاع به مجموعه‌داده</span><h3>Chen, D. (2012). Online Retail II.</h3><p>مخزن یادگیری ماشین دانشگاه کالیفرنیا، ارواین (UCI). شناسه DOI: 10.24432/C5CG6D.</p><a href="https://doi.org/10.24432/C5CG6D" target="_blank" rel="noopener">مشاهده شناسه DOI ↗</a></article></section>
+<footer class="footer"><span>آزمایشگاه هوشمندی خرده‌فروشی</span><span>علم داده بازتولیدپذیر</span><span id="footer-data-state">داده‌ها هنوز بارگذاری نشده‌اند</span></footer>
+</main></div>
+</body></html>

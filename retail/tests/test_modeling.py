@@ -26,3 +26,31 @@ def test_basket_rules_and_recommendations_are_structured():
     assert rules["baskets"] > 0
     assert recs["status"] == "ok"
     assert recs["items"]
+
+
+def test_product_text_analysis_uses_online_retail_descriptions():
+    from retail.src.modeling import product_text_analysis
+
+    rows = []
+    descriptions = [
+        "RED CERAMIC COFFEE MUG", "RED CERAMIC TEA CUP",
+        "BLUE CERAMIC COFFEE MUG", "BLUE CERAMIC TEA CUP",
+        "RED FLORAL COFFEE MUG", "BLUE FLORAL TEA CUP",
+        "VINTAGE GLASS STORAGE JAR", "VINTAGE GLASS COOKIE JAR",
+    ]
+    for i, description in enumerate(descriptions):
+        for invoice_no in range(3):
+            rows.append({
+                "StockCode": f"P{i}", "Description": description,
+                "Invoice": f"{i}-{invoice_no}", "Customer ID": str(i + 1),
+                "InvoiceDate": pd.Timestamp("2011-01-01") + pd.Timedelta(days=invoice_no),
+                "Revenue": 5.0, "Quantity": 1, "Country": "UK",
+            })
+    result = product_text_analysis(pd.DataFrame(rows), top_n_products=8)
+    assert result["status"] == "ok"
+    assert result["products_analyzed"] == 8
+    assert result["vocabulary_size"] > 0
+    assert result["svd_components"] >= 2
+    assert result["recommendations"]
+    assert all("similarity" in r for item in result["recommendations"]
+               for r in item["recommendations"])

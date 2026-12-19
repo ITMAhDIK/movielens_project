@@ -1,65 +1,72 @@
-# MovieLens 100K — Data Mining Project
+# آزمایشگاه هوشمندی خرده‌فروشی — پروژه داده‌کاوی Online Retail II
 
-پروژه سوم درس داده‌کاوی: تحلیل داده، خوشه‌بندی، طبقه‌بندی، رگرسیون، سیستم پیشنهاددهنده و آزمایش ویژگی‌های متنی.
+پروژه دانشگاهی داده‌کاوی با تحلیل اکتشافی، بخش‌بندی مشتریان، پیش‌بینی خرید مجدد و ارزش آینده، تحلیل سبد خرید، پیشنهاد محصولات و نمره اضافه مبتنی بر متن شرح محصولات.
 
-## Live project
+> **قانون منبع داده:** تمام پروژه، از EDA تا نمره اضافه، فقط از دیتاست رسمی **UCI Online Retail II** استفاده می‌کند.
 
-**https://itmahdik.github.io/movielens_project/**
+## سایت و مخزن
+- داشبورد: https://itmahdik.github.io/movielens_project/
+- مخزن: https://github.com/ITMAhDIK/movielens_project
+- شاخه توسعه: `feat/online-retail-ii`
 
-سایت فارسی و واکنش‌گرا شامل معرفی داده، نتایج مدل‌ها، بخش پیشنهاددهنده و صفحه/بخش مستقل نمره اضافه ویژگی‌های متنی است.
+## منبع داده
+- [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- DOI: [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D)
+- سازنده: Daqing Chen
+- مجوز اعلام‌شده: CC BY 4.0
+- 1,067,371 ردیف تراکنش، هشت ویژگی و بازه 1 دسامبر 2009 تا 9 دسامبر 2011.
+- فایل اصلی: `online_retail_II.xlsx` با دو کاربرگ سالانه. در CI مستقیماً از UCI دریافت می‌شود.
 
-## Dataset
-
-- MovieLens 100K (GroupLens)
-- 100,000 ratings, 943 users, 1,682 movies
-- Ratings: 1–5
-- Source: https://grouplens.org/datasets/movielens/100k/
-
-## Research scope
-
-| Workstream | Methods | Evaluation |
+## محتوای علمی
+| بخش | روش | خروجی |
 |---|---|---|
-| Data audit & EDA | Pandas, descriptive statistics | Completeness, duplicates, sparsity |
-| User and item clustering | K-Means, metadata and title blocks | Silhouette, cluster size, stability |
-| Classification | Logistic Regression, Random Forest | Accuracy, Precision, Recall, F1 |
-| Regression | Ridge, HistGradientBoosting | RMSE, MAE |
-| Recommendation | ItemCF, ALS, popularity and mean baselines | RMSE, MAE, Precision@K, Recall@K |
-| Text bonus | Title cleaning, TF-IDF unigram/bigram, TruncatedSVD | Ablation comparisons with/without text |
+| ممیزی و EDA | Pandas، آمار توصیفی و نمودار | داده مفقود، تکراری، لغو/مرجوعی، ماه، کشور، محصول و مشتری |
+| بخش‌بندی مشتری | RFM + K-Means | پروفایل خوشه‌ها و امتیاز سیلوئت |
+| پیش‌بینی خرید مجدد | Random Forest با cutoff زمانی | F1، Precision، Recall، ROC AUC و baseline |
+| پیش‌بینی ارزش آینده | Random Forest Regression | MAE، RMSE، R² و baseline |
+| تحلیل سبد خرید | FP-Growth و association rules | Support، Confidence و Lift |
+| پیشنهاد محصول | هم‌خریدی در سطح فاکتور | محصولات مرتبط بر اساس خرید مشترک |
+| **نمره اضافه متن** | **TF-IDF روی Description، TruncatedSVD، خوشه‌بندی و cosine similarity** | **خوشه محصولات و پیشنهاد محتوایی مشابه** |
 
-## Text-feature bonus: important scope note
+## سیاست‌های مهم
+- داده خام بدون تغییر حفظ می‌شود.
+- فاکتورهای لغوشده و تعدادهای منفی از ممیزی حذف نمی‌شوند.
+- فروش مثبت برای تحلیل درآمد شامل تاریخ معتبر، تعداد مثبت، قیمت مثبت و فاکتور غیرلغوشده است.
+- شناسه مشتری مفقود در تحلیل تراکنش و محصول می‌ماند اما وارد مدل مشتری نمی‌شود.
+- درآمد Quantity × Price بر حسب GBP و ناخالص فروش مثبت است؛ مرجوعی‌ها به خرید اولیه تطبیق داده نشده‌اند.
+- هم‌خریدی و شباهت متن رابطه علّی را اثبات نمی‌کنند.
+- ارزیابی آینده‌نگر باید بر اساس زمان باشد، نه split تصادفی.
 
-The MovieLens 100K catalog provides movie titles and genres, not plot summaries or review text. Therefore the text experiment uses **movie titles only** and does not claim to use synopses or reviews.
+## ساخت محلی در Windows
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r retail/requirements.txt
+python retail/scripts/prepare_data.py
+python -m pytest retail/tests -q
+python retail/scripts/run_full_pipeline.py
+python -m http.server 8000 --directory site
+```
+سپس `http://localhost:8000` را باز کنید.
 
-The pipeline:
-1. Removes the four-digit release year from titles, lowercases and normalizes text, and removes punctuation.
-2. Builds TF-IDF unigram/bigram features with English stop words, `min_df=2`, sublinear TF and a 2,500-feature cap.
-3. Reduces the representation to 16 TruncatedSVD components (548 observed vocabulary terms; 13.20% explained variance).
-4. Adds the text block to item clustering, classification and rating regression, and compares it with corresponding non-text feature sets.
-
-The report discusses both improvements and neutral/negative results. Text is not assumed to improve every model.
-
-## Reproducibility
-
-- Full Persian report: [outputs/report_fa.html](outputs/report_fa.html)
-- Notebook: [outputs/project.ipynb](outputs/project.ipynb)
-- Source code: [src/](src/)
-- Metrics: [outputs/metrics/](outputs/metrics/)
-- Figures: [outputs/figures/](outputs/figures/)
-
-Run locally (Python 3.11 recommended):
-
-```bash
-python -m pip install -r requirements.txt
-python run_project.py
-python -m pytest tests -q
+## ساختار
+```text
+retail/
+  scripts/       دریافت داده، ممیزی، EDA و اجرای کامل
+  src/           پاک‌سازی، ویژگی‌ها، EDA و مدل‌ها
+  tests/         آزمون‌های واحد
+  outputs/       خروجی‌های تولیدشده و گزارش فارسی
+site/
+  index.html     داشبورد فارسی RTL
+  assets/        CSS، JavaScript و favicon
+  data/          JSON داشبورد تولیدشده توسط CI
+presentation/    اسلاید و یادداشت ارائه
+.github/workflows/retail-tests.yml
 ```
 
-The notebook can be executed separately with `requirements-notebook.txt`.
+## CI و انتشار
+Push روی شاخه توسعه، دانلود دیتاست رسمی، آزمون‌ها و اجرای کامل pipeline را انجام می‌دهد و خروجی‌ها را به‌صورت artifact ذخیره می‌کند. انتشار GitHub Pages از شاخه اصلی انجام می‌شود و تنها پس از عبور از اعتبارسنجی باید نسخه نهایی به آن منتقل شود.
 
-## Evaluation caveat
-
-The report explicitly documents that the test observations had been viewed in an earlier project version. The revised comparisons are useful exploratory evidence but must not be presented as a fresh, untouched holdout. See the report for the temporal protocols, bootstrap intervals and limitations.
-
-## License and attribution
-
-MovieLens data is provided by GroupLens. Cite the MovieLens dataset and its documentation when presenting results.
+## ارجاع
+Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
