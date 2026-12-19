@@ -1,7 +1,0 @@
-task,model,metric,test [95% CI]
-Product classification,LogisticRegression/item_only,F1-macro,"0.7974 [0.7712, 0.8259]"
-Rating regression,HistGradientBoosting/with_text,RMSE,"1.0419 [1.0018, 1.0804]"
-Rating / global time,ItemMean,RMSE,"1.0351 [0.9951, 1.0770]"
-Ranking / global time,MostPopular,Recall@5,"0.0382 [0.0284, 0.0508]"
-Rating / per-user time,ALS_rank16_reg10,RMSE,"1.0223 [0.9986, 1.0430]"
-Ranking / per-user time,MostPopular,Recall@5,"0.0441 [0.0371, 0.0524]"
