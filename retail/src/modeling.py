@@ -263,7 +263,7 @@ def product_text_analysis(sales: pd.DataFrame, top_n_products: int = 40) -> dict
     vectorizer = TfidfVectorizer(
         lowercase=True, strip_accents="unicode", ngram_range=(1, 2),
         min_df=2, max_features=4000, sublinear_tf=True,
-        token_pattern=r"(?u)\\b[a-zA-Z][a-zA-Z]+\\b",
+        token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z]+\b",
     )
     try:
         tfidf = vectorizer.fit_transform(catalog["Description"])
