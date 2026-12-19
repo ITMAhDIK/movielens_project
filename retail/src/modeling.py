@@ -14,6 +14,8 @@ from sklearn.metrics import (
     precision_score, r2_score, recall_score, roc_auc_score, silhouette_score,
 )
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import TruncatedSVD
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 from retail.src.features import build_customer_rfm
 
@@ -233,12 +235,123 @@ def product_recommendations(sales: pd.DataFrame, top_n_products: int = 40) -> di
             "catalogue_size": len(items), "items": items}
 
 
+
+def product_text_analysis(sales: pd.DataFrame, top_n_products: int = 40) -> dict:
+    """Extra-credit text mining on Online Retail II product descriptions.
+
+    TF-IDF and truncated SVD are fitted on the product catalogue only. Text
+    similarity is descriptive and is not presented as causal or as a
+    temporally validated purchase prediction.
+    """
+    required = {"StockCode", "Description", "Invoice"}
+    if not required.issubset(sales.columns):
+        return {"status": "missing_columns", "required": sorted(required)}
+    source = sales.dropna(subset=["StockCode", "Description"]).copy()
+    source["StockCode"] = source["StockCode"].astype(str)
+    source["Description"] = source["Description"].astype(str).str.strip()
+    source = source.loc[source["Description"].str.len() >= 3]
+    if source.empty:
+        return {"status": "insufficient_text", "products_analyzed": 0}
+
+    catalog = (source.groupby("StockCode", as_index=False)
+        .agg(Description=("Description", lambda x: x.mode().iloc[0] if not x.mode().empty else x.iloc[0]),
+             InvoiceCount=("Invoice", "nunique")))
+    catalog = catalog.drop_duplicates("StockCode").reset_index(drop=True)
+    if len(catalog) < 4:
+        return {"status": "insufficient_products", "products_analyzed": int(len(catalog))}
+
+    vectorizer = TfidfVectorizer(
+        lowercase=True, strip_accents="unicode", ngram_range=(1, 2),
+        min_df=2, max_features=4000, sublinear_tf=True,
+        token_pattern=r"(?u)\\b[a-zA-Z][a-zA-Z]+\\b",
+    )
+    try:
+        tfidf = vectorizer.fit_transform(catalog["Description"])
+    except ValueError as exc:
+        return {"status": "insufficient_vocabulary", "message": str(exc),
+                "products_analyzed": int(len(catalog))}
+    if tfidf.shape[1] < 2:
+        return {"status": "insufficient_vocabulary", "vocabulary_size": int(tfidf.shape[1])}
+
+    components = min(32, tfidf.shape[0] - 1, tfidf.shape[1] - 1)
+    if components < 2:
+        return {"status": "insufficient_matrix_rank", "vocabulary_size": int(tfidf.shape[1])}
+    embedding_model = TruncatedSVD(n_components=components, random_state=42)
+    embedding = embedding_model.fit_transform(tfidf)
+    candidates = []
+    for k in range(2, min(7, len(catalog))):
+        labels = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(embedding)
+        if len(np.unique(labels)) < 2 or len(np.unique(labels)) >= len(catalog):
+            continue
+        score = silhouette_score(
+            embedding, labels, sample_size=min(1200, len(catalog)), random_state=42
+        )
+        candidates.append((float(score), k, labels))
+    if candidates:
+        score, selected_k, labels = max(candidates, key=lambda x: x[0])
+        catalog["Cluster"] = labels.astype(int)
+        clusters = (catalog.groupby("Cluster").agg(
+            Products=("StockCode", "size"),
+            MeanInvoiceCount=("InvoiceCount", "mean"),
+        ).reset_index().to_dict(orient="records"))
+        cluster_result = {
+            "selected_k": int(selected_k), "silhouette": score,
+            "candidates": [{"k": int(k), "silhouette": s} for s, k, _ in candidates],
+            "profiles": _json_safe(clusters),
+        }
+    else:
+        catalog["Cluster"] = -1
+        cluster_result = {"status": "insufficient_cluster_structure", "profiles": []}
+
+    terms = vectorizer.get_feature_names_out()
+    top_terms = []
+    for i, component in enumerate(embedding_model.components_[:min(8, components)]):
+        best = np.argsort(component)[-8:][::-1]
+        top_terms.append({"component": int(i + 1), "terms": [str(terms[j]) for j in best]})
+
+    popular = catalog.sort_values("InvoiceCount", ascending=False).head(top_n_products)
+    positions = {code: i for i, code in enumerate(catalog["StockCode"])}
+    recommendations = []
+    for row in popular.itertuples(index=False):
+        i = positions[row.StockCode]
+        similarities = (tfidf @ tfidf[i].T).toarray().ravel()
+        similarities[i] = -1
+        best = np.argsort(similarities)[::-1]
+        related = []
+        for j in best:
+            if similarities[j] <= 0:
+                break
+            other = catalog.iloc[int(j)]
+            related.append({
+                "stock_code": str(other["StockCode"]),
+                "description": str(other["Description"]),
+                "similarity": float(similarities[j]),
+            })
+            if len(related) == 5:
+                break
+        recommendations.append({
+            "stock_code": str(row.StockCode), "description": str(row.Description),
+            "invoice_count": int(row.InvoiceCount),
+            "recommendations": related,
+        })
+
+    return _json_safe({
+        "status": "ok", "method": "TF-IDF product descriptions + TruncatedSVD",
+        "products_analyzed": int(len(catalog)), "vocabulary_size": int(tfidf.shape[1]),
+        "svd_components": int(components),
+        "explained_variance_ratio": float(embedding_model.explained_variance_ratio_.sum()),
+        "clusters": cluster_result, "top_terms_by_component": top_terms,
+        "recommendations": recommendations,
+        "interpretation_note": "Content similarity is based on product descriptions; it is not evidence of co-purchase, causality, or validated future preference.",
+    })
+
 def run_modeling(sales: pd.DataFrame, output_path: str | Path) -> dict:
     result = {
         "segmentation": customer_segmentation(sales),
         "prediction": temporal_prediction(sales),
         "basket": basket_analysis(sales),
         "recommendations": product_recommendations(sales),
+        "text_analysis": product_text_analysis(sales),
     }
     Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     Path(output_path).write_text(json.dumps(_json_safe(result), ensure_ascii=False, indent=2), encoding="utf-8")
