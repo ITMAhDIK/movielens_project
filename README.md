@@ -1,96 +1,65 @@
-# Retail Intelligence Lab — Online Retail II
+# MovieLens 100K — Data Mining Project
 
-An end-to-end data-mining project built on the **UCI Online Retail II** dataset. The repository includes reproducible data preparation, exploratory analysis, customer segmentation, temporal prediction, market-basket analysis, product recommendations, automated tests, and a public-facing dashboard.
+پروژه سوم درس داده‌کاوی: تحلیل داده، خوشه‌بندی، طبقه‌بندی، رگرسیون، سیستم پیشنهاددهنده و آزمایش ویژگی‌های متنی.
 
 ## Live project
 
-The GitHub Pages site is deployed from the repository's `main` branch through GitHub Actions:
-
 **https://itmahdik.github.io/movielens_project/**
 
-The deployment workflow runs the complete pipeline, builds the dashboard data, uploads a Pages artifact, and publishes it. Pull requests targeting `main` run the analysis and tests but do not deploy.
-
-## Research scope
-
-| Workstream | Method | Evaluation / output |
-|---|---|---|
-| Data audit & EDA | Pandas, descriptive statistics | Quality audit, monthly sales, geography, products |
-| Customer segmentation | RFM + StandardScaler + K-Means | Silhouette comparison, segment profiles |
-| Repeat-purchase prediction | Random Forest classifier | Strict temporal holdout, F1, precision, recall, ROC AUC |
-| Future revenue prediction | Random Forest regressor | Temporal holdout, MAE, RMSE, R², baseline MAE |
-| Market basket analysis | FP-Growth + association rules | Support, confidence, lift |
-| Product recommendations | Invoice-level item co-purchase | Top related products per SKU |
-| Frontend | HTML, CSS, JavaScript, Chart.js | Responsive interactive GitHub Pages dashboard |
+سایت فارسی و واکنش‌گرا شامل معرفی داده، نتایج مدل‌ها، بخش پیشنهاددهنده و صفحه/بخش مستقل نمره اضافه ویژگی‌های متنی است.
 
 ## Dataset
 
-- **Source:** [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
-- **DOI:** [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D)
-- **Citation:** Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository.
-- **License:** UCI lists CC BY 4.0. Preserve attribution when redistributing or presenting derived results.
+- MovieLens 100K (GroupLens)
+- 100,000 ratings, 943 users, 1,682 movies
+- Ratings: 1–5
+- Source: https://grouplens.org/datasets/movielens/100k/
 
-The preparation script downloads the official workbook when it is not already present. Raw input is kept under `data/raw/`; generated outputs are kept under `retail/outputs/`. Neither is intended to be manually edited.
+## Research scope
 
-## Run locally (Windows PowerShell)
+| Workstream | Methods | Evaluation |
+|---|---|---|
+| Data audit & EDA | Pandas, descriptive statistics | Completeness, duplicates, sparsity |
+| User and item clustering | K-Means, metadata and title blocks | Silhouette, cluster size, stability |
+| Classification | Logistic Regression, Random Forest | Accuracy, Precision, Recall, F1 |
+| Regression | Ridge, HistGradientBoosting | RMSE, MAE |
+| Recommendation | ItemCF, ALS, popularity and mean baselines | RMSE, MAE, Precision@K, Recall@K |
+| Text bonus | Title cleaning, TF-IDF unigram/bigram, TruncatedSVD | Ablation comparisons with/without text |
 
-Python 3.11 is used in CI.
+## Text-feature bonus: important scope note
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r retail/requirements.txt
+The MovieLens 100K catalog provides movie titles and genres, not plot summaries or review text. Therefore the text experiment uses **movie titles only** and does not claim to use synopses or reviews.
 
-python retail/scripts/prepare_data.py
-python -m pytest retail/tests -q
-python retail/scripts/run_audit.py
-python retail/scripts/run_eda.py
-python retail/scripts/run_full_pipeline.py
+The pipeline:
+1. Removes the four-digit release year from titles, lowercases and normalizes text, and removes punctuation.
+2. Builds TF-IDF unigram/bigram features with English stop words, `min_df=2`, sublinear TF and a 2,500-feature cap.
+3. Reduces the representation to 16 TruncatedSVD components (548 observed vocabulary terms; 13.20% explained variance).
+4. Adds the text block to item clustering, classification and rating regression, and compares it with corresponding non-text feature sets.
+
+The report discusses both improvements and neutral/negative results. Text is not assumed to improve every model.
+
+## Reproducibility
+
+- Full Persian report: [outputs/report_fa.html](outputs/report_fa.html)
+- Notebook: [outputs/project.ipynb](outputs/project.ipynb)
+- Source code: [src/](src/)
+- Metrics: [outputs/metrics/](outputs/metrics/)
+- Figures: [outputs/figures/](outputs/figures/)
+
+Run locally (Python 3.11 recommended):
+
+```bash
+python -m pip install -r requirements.txt
+python run_project.py
+python -m pytest tests -q
 ```
 
-The complete dashboard data is generated at `site/data/dashboard.json`. To preview the static site locally, serve the `site/` directory with any static HTTP server, for example:
+The notebook can be executed separately with `requirements-notebook.txt`.
 
-```powershell
-python -m http.server 8000 --directory site
-```
+## Evaluation caveat
 
-Then open `http://localhost:8000`.
+The report explicitly documents that the test observations had been viewed in an earlier project version. The revised comparisons are useful exploratory evidence but must not be presented as a fresh, untouched holdout. See the report for the temporal protocols, bootstrap intervals and limitations.
 
-## Repository map
+## License and attribution
 
-```text
-retail/
-  scripts/       dataset preparation, audit, EDA, full pipeline
-  src/           data views, RFM features, EDA, modeling
-  tests/         unit tests for data, features, EDA and models
-  outputs/       generated local analysis artifacts (gitignored)
-site/
-  index.html     dashboard application
-  assets/        responsive styling, charts and favicon
-  data/          generated dashboard JSON (CI build output)
-.github/
-  workflows/     test, analysis, artifact and Pages deployment
-```
-
-## Methodology and safeguards
-
-- Raw cancellation and return rows are retained in the audit layer.
-- Positive-sales summaries exclude cancellation invoices, non-positive quantities/prices and invalid timestamps.
-- Rows without a Customer ID remain eligible for transaction-level product and country summaries, but not customer-level models.
-- Duplicate rows are reported, not silently deleted.
-- Revenue is Quantity × Price in GBP. It is gross positive-line revenue until returns are matched to original purchases; it is not net accounting revenue.
-- Predictive features use only transactions before the observation cutoff. Future labels use the subsequent 90-day horizon. Training cutoffs are separated from the final test cutoff by the label horizon.
-- Customer/product identifiers are categorical keys, not ordinal quantities.
-- Co-purchase rules and recommendations are associative, not causal.
-- Segment names are heuristic summaries of cluster profiles, not verified customer personas.
-
-## CI and deployment
-
-- Pushes to `feat/online-retail-ii` run the complete analysis and tests, without deploying.
-- Pull requests targeting `main` run the complete analysis and tests.
-- A push to `main` runs the same validation pipeline, builds the Pages artifact, and deploys the dashboard using the standard `github-pages` environment.
-- Generated analysis artifacts are retained by GitHub Actions for inspection.
-
-## Project status
-
-The analysis and dashboard pipeline are implemented. The GitHub Actions workflow is configured to publish from `main`, because this repository's GitHub Pages deployment policy permits deployments from that branch.
+MovieLens data is provided by GroupLens. Cite the MovieLens dataset and its documentation when presenting results.
