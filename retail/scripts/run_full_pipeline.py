@@ -53,10 +53,6 @@ def main():
     (SITE_DATA / "dashboard.json").write_text(json.dumps(dashboard, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     print("Full pipeline complete.")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
-if __name__ == "__main__":
-    main()
-
-
 def _write_persian_report(audit: dict, modeling: dict, path: Path) -> None:
     seg = modeling.get("segmentation", {})
     pred = modeling.get("prediction", {})
@@ -121,3 +117,7 @@ def _write_persian_report(audit: dict, modeling: dict, path: Path) -> None:
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
